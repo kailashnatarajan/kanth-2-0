@@ -8,7 +8,23 @@
 :root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--panel2:#19243a;--line:#293750;--text:#edf3ff;--muted:#9eacc2;--accent:#8ee2bd;--accent-ink:#082017;--blue:#a9c2ff;--hero:#172b3b;--input:#0d1525;--shadow:0 18px 55px #0003;--radius:20px}
 :root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--panel2:#edf2f8;--line:#dce4ef;--text:#152033;--muted:#65748b;--accent:#087f5b;--accent-ink:#fff;--blue:#315db5;--hero:#e5f1ed;--input:#f8fafd;--shadow:0 16px 45px #24365312}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1180px;margin:auto;padding:25px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:950;font-size:1.05rem;letter-spacing:-.08em}.eyebrow{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:850}.top h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1;letter-spacing:-.06em;margin:2px 0}.sub{margin:3px 0 0;color:var(--muted)}.topactions,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.datebox,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.datebox{padding:9px 12px;color:var(--muted)}.datebox input{background:transparent;border:0;color:var(--text);outline:0}.btn{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--panel2);color:var(--text);font-weight:700}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.google{background:var(--panel);width:100%;justify-content:center}.btn.danger{color:#e58c85}.hero{margin:22px 0;background:linear-gradient(120deg,var(--hero),var(--panel2));border:1px solid var(--line);border-radius:25px;padding:22px;box-shadow:var(--shadow)}.herohead,.section-title,.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hero h2{font-size:1.35rem;margin:0}.big{font-size:2.25rem;font-weight:900;letter-spacing:-.06em}.muted{color:var(--muted)}.bar{height:10px;border-radius:30px;background:var(--panel2);overflow:hidden;margin:13px 0 8px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#b9e9d3);border-radius:30px;transition:width .2s}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.stat{background:color-mix(in srgb,var(--panel) 75%,transparent);border:1px solid var(--line);border-radius:15px;padding:12px}.stat b{display:block;font-size:1.35rem}.stat small{color:var(--muted)}.section-title{margin:28px 0 12px}.section-title h2{font-size:1.12rem;margin:0;letter-spacing:-.02em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:17px;min-width:0}.card h3{font-size:1rem;margin:0}.time{font-size:.78rem;color:var(--blue);font-weight:750;margin-top:3px}.pill{font-size:.7rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);padding:5px 9px;border-radius:30px;font-weight:750;white-space:nowrap}.task{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--text)}.task:first-of-type{margin-top:6px}.task input{appearance:none;flex:0 0 19px;width:19px;height:19px;border:1.5px solid var(--muted);border-radius:6px;margin:2px 0 0;display:grid;place-items:center;background:var(--input)}.task input:checked{background:var(--accent);border-color:var(--accent)}.task input:checked:after{content:'✓';color:var(--accent-ink);font-weight:950;font-size:13px}.task:has(input:checked) span{text-decoration:line-through;color:var(--muted)}.task small{display:block;color:var(--muted);font-size:.78rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.water{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.water strong{font-size:1.8rem;letter-spacing:-.04em}.field{width:100%;background:var(--input);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--text);outline:none}.field:focus{border-color:var(--blue)}textarea.field{min-height:85px;resize:vertical}.habit-add{display:flex;gap:8px;margin-top:12px}.habit-add .field{min-width:0}.inline-note{font-size:.78rem;color:var(--muted)}.auth{margin-top:18px}.authgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.authpane{padding:18px}.authpane p{margin:6px 0 13px}.authform{display:grid;grid-template-columns:1fr 1fr;gap:9px}.authform .wide{grid-column:1/-1}.status{font-size:.8rem;color:var(--muted);min-height:1.3em;margin-top:9px}.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.75rem;margin:11px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:28px}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:12px;font-weight:800;display:none;box-shadow:var(--shadow);z-index:5}.custom-list{margin-top:8px}.custom-remove{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:1.1rem;padding:0 5px}.taskrow{display:flex;align-items:flex-start;gap:8px}.taskrow .task{flex:1}.smallcaps{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
-@media(max-width:760px){.wrap{padding:18px 13px 45px}.grid,.two,.authgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:17px}.card{padding:14px}.authform{grid-template-columns:1fr}.authform .wide{grid-column:auto}.big{font-size:1.9rem}}
+.empty-card{background:var(--panel);border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;box-shadow:var(--shadow)}
+.empty-card h3{margin:0 0 6px;font-size:1.1rem}
+.empty-card p{margin:0 auto 16px;max-width:460px;color:var(--muted);font-size:.9rem}
+.timeline-form{margin-bottom:14px;padding:17px}
+.timeline-form-grid{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:9px;margin:10px 0 12px}
+.card-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.icon-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;width:29px;height:29px;display:grid;place-items:center;font-size:.95rem;padding:0;transition:background .15s,color .15s,border-color .15s}
+.icon-btn:hover:not(:disabled){background:var(--panel2);color:var(--text);border-color:var(--line)}
+.icon-btn.danger:hover:not(:disabled){color:#e58c85;border-color:#e58c8555}
+.timeline-tasks{margin-top:6px}
+.habit-empty{margin:10px 0 6px;font-size:.82rem;color:var(--muted)}
+.timeline-habit-add{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.timeline-habit-add .field{padding:9px 11px;font-size:.88rem;min-width:0}
+.timeline-habit-add .btn{padding:9px 13px;font-size:.88rem}
+.hydration-card{padding:17px}
+.cardhead-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:760px){.wrap{padding:18px 13px 45px}.grid,.two,.authgrid,.timeline-form-grid,.timeline-habit-add{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:17px}.card{padding:14px}.authform{grid-template-columns:1fr}.authform .wide{grid-column:auto}.big{font-size:1.9rem}}
 
 .social-dock{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 16px 8px;background:color-mix(in srgb,var(--panel) 91%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);box-shadow:0 -10px 35px #0002}
 .social-links{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,42px)}
@@ -43,35 +59,42 @@ body{padding-bottom:82px}
   <div class="card authpane"><div class="eyebrow">Private by design</div><h3>One account. Your own space.</h3><p class="muted" style="font-size:.86rem">Your checklists, notes, water log and custom habits belong to your account. Other members cannot view or edit them.</p><div class="actions"><span class="pill">🔒 Private data</span><span class="pill">☁️ Cloud sync</span><span class="pill">📱 Mobile ready</span></div><p class="inline-note" style="margin-top:14px">You can explore in guest preview. Sign in to enable cross-device sync.</p></div>
 </section>
 <section class="hero"><div class="herohead"><div><div class="eyebrow">Daily execution</div><h2 id="welcome">Today's progress</h2></div><div><span class="big" id="percent">0%</span><span class="muted"> complete</span></div></div><div class="bar"><span id="progressBar"></span></div><div class="herohead"><span class="muted" id="countText">0 of 0 tasks completed</span><span class="muted" id="dayLabel">A little progress counts.</span></div><div class="stats"><div class="stat"><b id="doneStat">0</b><small>Completed</small></div><div class="stat"><b id="leftStat">0</b><small>Remaining</small></div><div class="stat"><b id="waterStat">0 / 3 L</b><small>Water intake</small></div><div class="stat"><b id="streakStat">—</b><small>Daily activity</small></div></div></section>
-<div class="section-title"><h2>Today's schedule</h2><div class="actions"><button class="btn" id="resetBtn" type="button">Reset this day</button><button class="btn" id="exportBtn" type="button">Export report</button></div></div>
+<div class="section-title"><h2>Today's timelines</h2><div class="actions"><button class="btn primary" id="openTimelineFormBtn" type="button">+ Add timeline</button><button class="btn" id="resetBtn" type="button">Reset this day</button><button class="btn" id="exportBtn" type="button">Export report</button></div></div>
+<section class="card timeline-form hidden" id="timelineFormCard" aria-label="Create or edit timeline">
+  <div class="cardhead"><h3 id="timelineFormTitle">Add timeline</h3><button class="icon-btn" id="cancelTimelineX" type="button" aria-label="Close timeline form">×</button></div>
+  <div class="timeline-form-grid">
+    <input class="field" id="tlTitle" maxlength="60" placeholder="Timeline title (e.g. Morning routine)">
+    <input class="field" id="tlTime" maxlength="40" placeholder="Time range (optional, e.g. 6:00–7:00 AM)">
+    <input class="field" id="tlTag" maxlength="24" placeholder="Tag (optional, e.g. Focus)">
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="saveTimelineBtn" type="button">Save timeline</button>
+    <button class="btn" id="cancelTimelineBtn" type="button">Cancel</button>
+  </div>
+</section>
 <div class="grid" id="schedule"></div>
-<div class="section-title"><h2>Health & daily maintenance</h2><span class="muted">Small things, consistently.</span></div>
-<div class="two">
-  <section class="card"><div class="cardhead"><div><h3>💧 Hydration</h3><div class="time">Suggested target: 3 litres</div></div><span class="pill">Water tracker</span></div><div class="water"><strong id="waterAmount">0.0 L</strong><button class="btn" id="waterMinus" type="button">− 250 ml</button><button class="btn primary" id="waterPlus" type="button">+ 250 ml</button></div><div class="bar"><span id="waterBar"></span></div><small class="inline-note">Spread water through the day. Adjust for your needs, activity and climate; don't force excess water.</small></section>
-  <section class="card"><div class="cardhead"><div><h3>🥗 Nutrition & recovery</h3><div class="time">Daily reminders</div></div></div><div id="nutrition"></div></section>
-</div>
-<div class="section-title"><h2>Grooming & weekly care</h2><span class="muted">Track what applies today.</span></div>
-<section class="card"><div id="grooming"></div><p class="inline-note">Hair wash: mark this only on wash days; every-other-day is a reminder, not a strict medical rule.</p></section>
-<div class="section-title"><h2>My additional habits</h2><span class="muted">Personalise your daily checklist.</span></div>
-<section class="card"><p class="muted" style="margin-top:0;font-size:.85rem">Add habits that matter to you. These custom habits are saved to your account and appear every day.</p><div id="customHabits" class="custom-list"></div><div class="habit-add"><input class="field" id="newHabit" maxlength="90" placeholder="e.g. 20 minutes of drawing"><button class="btn primary" id="addHabitBtn" type="button">Add habit</button></div></section>
+<div class="section-title"><h2>Hydration</h2><span class="muted">Track your water intake.</span></div>
+<section class="card hydration-card"><div class="cardhead"><div><h3>💧 Water tracker</h3><div class="time">Suggested target: 3 litres</div></div><span class="pill">Hydration</span></div><div class="water"><strong id="waterAmount">0.00 L</strong><button class="btn" id="waterMinus" type="button">− 250 ml</button><button class="btn primary" id="waterPlus" type="button">+ 250 ml</button></div><div class="bar"><span id="waterBar"></span></div><small class="inline-note">Spread water through the day. Adjust for your needs, activity and climate; don't force excess water.</small></section>
+<div class="section-title"><h2>My additional habits</h2><span class="muted">Optional habits without a timeline.</span></div>
+<section class="card"><p class="muted" style="margin-top:0;font-size:.85rem">Add any extra daily habits that do not belong to a specific timeline. They appear every day.</p><div id="customHabits" class="custom-list"></div><div class="habit-add"><input class="field" id="newHabit" maxlength="90" placeholder="e.g. 20 minutes of drawing"><button class="btn primary" id="addHabitBtn" type="button">Add habit</button></div></section>
 <div class="section-title"><h2>Daily reflection</h2><span class="muted">Close the day intentionally.</span></div>
 <section class="card"><label class="muted" for="reflection">What did I learn, achieve or improve today?</label><textarea class="field" id="reflection" placeholder="A small win counts..."></textarea><div style="height:12px"></div><label class="muted" for="priority">Tomorrow's most important priority</label><input class="field" id="priority" placeholder="The one thing I want to make progress on..."><div style="height:12px"></div><label class="muted" for="mood">How did today feel?</label><select class="field" id="mood"><option>Good</option><option>Excellent</option><option>Average</option><option>Challenging</option></select><p class="inline-note">When signed in, your checklist and notes sync to your private cloud account.</p></section>
 <p class="foot">KANTH 2.0 is free to use. Your private data is protected by database-level access policies. Keep sleep, recovery and balanced habits a priority.</p>
 </main><nav class="social-dock" aria-label="Social media links">
   <div class="social-links">
-    <a class="social-link" href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME/" target="_blank" rel="noopener noreferrer" aria-label="Instagram personal profile" title="Instagram — personal profile">
+    <a class="social-link" href="https://www.instagram.com/kailash_.kanth_.pvt/" target="_blank" rel="noopener noreferrer" aria-label="Instagram personal profile" title="Instagram — personal profile">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="fill-icon"/></svg>
     </a>
-    <a class="social-link" href="https://www.instagram.com/RELOADING_CLAN/" target="_blank" rel="noopener noreferrer" aria-label="Instagram second profile" title="Instagram — second profile">
+    <a class="social-link" href="https://www.instagram.com/reloading_clan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram second profile" title="Instagram — second profile">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="fill-icon"/></svg>
     </a>
-    <a class="social-link" href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+    <a class="social-link" href="https://wa.me/918489091701" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 11.8a8.2 8.2 0 0 1-12.1 7.1L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.3Z"/><path d="M8.8 8.1c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.8 2.4 2.3.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.6-.2l1.8.9c.2.1.4.2.4.4 0 .3-.2 1.3-.8 1.8-.5.5-1.2.7-2 .5-1-.2-2.3-.8-3.8-2.1-1.2-1.1-2.1-2.4-2.4-3.4-.3-.9-.1-1.9.5-2.7Z"/></svg>
     </a>
     <a class="social-link" href="https://github.com/kailashnatarajan" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill-icon" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.8 2.2 3.4 1.7.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.7 1.1 2.9 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
     </a>
-    <a class="social-link" href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+    <a class="social-link" href="https://www.linkedin.com/in/kailashkanth/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill-icon" d="M5.2 3.3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.3 4.2 5.2v6.6h-3.4v-5.9c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v6H9V9Z"/></svg>
     </a>
   </div>
@@ -83,55 +106,162 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_');
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
-const schedule=[
-{title:'Morning power hour',time:'5:00–6:00 AM',tag:'Device-free',tasks:[['Wake up at 5:00 AM','Get out of bed; avoid snoozing.'],['No phone or digital devices','Keep the first hour screen-free.'],['Make bed and drink water','Start calmly and hydrate.'],['Main workout','Strength / conditioning at a suitable intensity.'],['Stretch and cool down','Gentle mobility and breathing.'],['Offline activity','Journal, plan, or read a physical book.']]},
-{title:'Deep study',time:'6:00–7:15 AM',tag:'Focus',tasks:[['Technical learning','Python, AI/ML or a core CS topic.'],['DSA / problem solving','Work through a problem thoughtfully.'],['Revision','Review notes or yesterday’s learning.']]},
-{title:'Get ready for college',time:'7:15–8:00 AM',tag:'Preparation',tasks:[['Brush teeth + morning face care','Brush and follow your skincare routine.'],['Bath and grooming','Fresh clothes; get ready.'],['Breakfast','Have a proper, filling breakfast.'],['High-calorie shake','Milk, banana, peanut butter, dates and nuts if suitable.'],['Pack bag and leave','Check essentials before heading out.']]},
-{title:'College',time:'8:00 AM–6:00 PM',tag:'Academics',tasks:[['Attend classes attentively','Be present and participate.'],['Take useful notes','Record concepts and doubts.'],['Ask questions / connect with teachers','Clear confusion early.'],['Proper lunch and snacks','Do not skip meals.'],['Hydrate during the day','Use the water tracker below.'],['Limit unnecessary scrolling','Use the phone intentionally.']]},
-{title:'Mini workout & reset',time:'6:00–6:30 PM',tag:'Movement',tasks:[['Light exercise / mobility','Keep this lighter if the morning workout was demanding.'],['Walk or stretch','Move gently and unwind.'],['Freshen up','Change clothes and reset for study.']]},
-{title:'Technical development',time:'6:30–9:00 PM',tag:'Deep work',tasks:[['Build projects','Make practical progress; ship small improvements.'],['LeetCode / DSA','Solve and understand a problem.'],['Learn something new','AI/ML, CS fundamentals or a useful tool.'],['Dinner','Eat a balanced meal; take a short break.']]},
-{title:'Personality development',time:'9:00–10:00 PM',tag:'Creative hour',tasks:[['Book reading','Prefer a physical book.'],['English speaking practice','Speak freely for 10 minutes.'],['Piano practice','Short, focused practice.'],['Singing practice','Warm up gently and practise.'],['Learn 3 new dictionary words','Write meanings and make sentences.'],['Plan tomorrow and wind down','Keep screens away before sleep.']]}
-];
-const nutrition=['Protein powder, if needed and suitable','High-calorie shake, if it fits your goals','Eat breakfast, lunch and dinner','Protein-rich snacks / balanced meals','Review hydration throughout the day'];
-const grooming=['Morning brush + face care','Night brush + face care','Daily bath','Clean clothes and basic grooming','Hair wash today (mark on wash days)','Weekly: trim nails / tidy study desk'];
 const $=id=>document.getElementById(id);
 const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-let date=localDate(),data={},user=null,channel=null,saveTimer=null,loadingRemote=false,customHabits=[];
-const cacheKey=()=>`kanth20:${user?.id||'guest'}:${date}`;
+const newId=()=>globalThis.crypto?.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`;
+let date=localDate(),data={},user=null,channel=null,saveTimer=null,pendingSave=null,toastTimer=null,loadingRemote=false,timelines=[],customHabits=[],editingTimelineId=null,lastSavedAt=null,lastSettingsUpdatedAt=null,activeUserId='__init__';
+const redirectUrl=()=>location.origin+location.pathname;
+const cacheKey=(uid=user?.id||'guest',d=date)=>`kanth20:${uid}:${d}`;
+const settingsCacheKey=(uid=user?.id||'guest')=>`kanth20:${uid}:settings`;
+function toast(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none'},2200)}
 function status(message,good=false){$('syncStatus').textContent=message;$('syncStatus').style.color=good?'var(--accent)':'var(--muted)'}
-function totalTasks(){return schedule.reduce((a,s)=>a+s.tasks.length,0)+nutrition.length+grooming.length+customHabits.length}
+function normalizeTimelines(raw){if(!Array.isArray(raw))return[];return raw.filter(t=>t&&typeof t==='object'&&typeof t.title==='string'&&t.title.trim()).map(t=>({id:typeof t.id==='string'&&t.id?t.id:newId(),title:t.title.trim(),time:typeof t.time==='string'?t.time.trim():'',tag:typeof t.tag==='string'?t.tag.trim():'',tasks:Array.isArray(t.tasks)?t.tasks.filter(x=>x&&typeof x==='object'&&typeof x.label==='string'&&x.label.trim()).map(x=>({id:typeof x.id==='string'&&x.id?x.id:newId(),label:x.label.trim(),detail:typeof x.detail==='string'?x.detail.trim():''})):[]}))}
+function normalizeCustomHabits(raw){if(!Array.isArray(raw))return[];return raw.filter(h=>h&&typeof h==='object'&&typeof h.label==='string'&&h.label.trim()).map(h=>({id:typeof h.id==='string'&&h.id?h.id:newId(),label:h.label.trim()}))}
+function allTaskKeys(){const keys=[];timelines.forEach(tl=>tl.tasks.forEach(t=>keys.push(`t_${t.id}`)));customHabits.forEach(h=>keys.push(`c${h.id}`));return keys}
 function isDone(k){return !!(data.tasks&&data.tasks[k])}
 function localCache(){try{localStorage.setItem(cacheKey(),JSON.stringify(data))}catch{}}
-function loadCache(){try{data=JSON.parse(localStorage.getItem(cacheKey())||'{}')}catch{data={}};fillFields();render()}
+function loadCache(){try{data=JSON.parse(localStorage.getItem(cacheKey())||'{}')}catch{data={}};if(!data||typeof data!=='object')data={};fillFields();render()}
+function saveSettingsCache(){try{localStorage.setItem(settingsCacheKey(),JSON.stringify({timelines,customHabits}))}catch{}}
+function loadSettingsCache(){try{const parsed=JSON.parse(localStorage.getItem(settingsCacheKey())||'{}');timelines=normalizeTimelines(parsed?.timelines);customHabits=normalizeCustomHabits(parsed?.customHabits)}catch{timelines=[];customHabits=[]}}
 function fillFields(){$('reflection').value=data.reflection||'';$('priority').value=data.priority||'';$('mood').value=data.mood||'Good'}
 function showSignedIn(){const signed=!!user;$('authForm').classList.toggle('hidden',signed);$('signedInPanel').classList.toggle('hidden',!signed);$('accountState').textContent=signed?'Signed in':'Guest preview';$('authTitle').textContent=signed?'Your private workspace':'Your progress, everywhere';$('signedInEmail').textContent=user?.email||''}
+function toggle(key,done){if(!data.tasks||typeof data.tasks!=='object')data.tasks={};if(done)data.tasks[key]=true;else delete data.tasks[key];queueSave()}
 function makeTask(label,detail,key){const row=document.createElement('label');row.className='task';const cb=document.createElement('input');cb.type='checkbox';cb.checked=isDone(key);cb.addEventListener('change',()=>toggle(key,cb.checked));const text=document.createElement('span');text.textContent=label;if(detail){const small=document.createElement('small');small.textContent=detail;text.append(small)}row.append(cb,text);return row}
-function render(){const root=$('schedule');root.innerHTML='';schedule.forEach((s,i)=>{const card=document.createElement('section');card.className='card';const head=document.createElement('div');head.className='cardhead';const left=document.createElement('div');const h=document.createElement('h3');h.textContent=s.title;const t=document.createElement('div');t.className='time';t.textContent=s.time;left.append(h,t);const pill=document.createElement('span');pill.className='pill';pill.textContent=s.tag;head.append(left,pill);card.append(head);s.tasks.forEach((task,j)=>card.append(makeTask(task[0],task[1],`s${i}t${j}`)));root.append(card)});$('nutrition').innerHTML='';nutrition.forEach((x,i)=>$('nutrition').append(makeTask(x,'',`n${i}`)));$('grooming').innerHTML='';grooming.forEach((x,i)=>$('grooming').append(makeTask(x,'',`g${i}`)));renderCustom();renderStats();updateWater()}
-function renderCustom(){$('customHabits').innerHTML='';if(!customHabits.length){const p=document.createElement('p');p.className='inline-note';p.textContent='No custom habits yet. Add your first one below.';$('customHabits').append(p);return}customHabits.forEach(h=>{const wrap=document.createElement('div');wrap.className='taskrow';wrap.append(makeTask(h.label,'Personal habit',`c${h.id}`));const del=document.createElement('button');del.className='custom-remove';del.type='button';del.title='Remove habit';del.textContent='×';del.addEventListener('click',()=>removeHabit(h.id));wrap.append(del);$('customHabits').append(wrap)})}
-function renderStats(){const total=totalTasks(),count=Object.values(data.tasks||{}).filter(Boolean).length,pct=total?Math.round(count/total*100):0;$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('countText').textContent=`${count} of ${total} tasks completed`;$('doneStat').textContent=count;$('leftStat').textContent=Math.max(0,total-count);$('dayLabel').textContent=pct===100?'Everything checked off. Great work!':'A little progress counts.';$('streakStat').textContent=count?'Active':'—'}
+function makeIconBtn(text,label,onClick,extraClass='',disabled=false){const btn=document.createElement('button');btn.type='button';btn.className='icon-btn'+(extraClass?' '+extraClass:'');btn.textContent=text;btn.title=label;btn.setAttribute('aria-label',label);btn.disabled=disabled;btn.addEventListener('click',onClick);return btn}
+function openTimelineForm(tl=null){editingTimelineId=tl?tl.id:null;$('timelineFormTitle').textContent=tl?'Edit timeline':'Add timeline';$('tlTitle').value=tl?tl.title:'';$('tlTime').value=tl?tl.time:'';$('tlTag').value=tl?tl.tag:'';$('saveTimelineBtn').textContent=tl?'Save changes':'Save timeline';$('timelineFormCard').classList.remove('hidden');$('tlTitle').focus()}
+function closeTimelineForm(){editingTimelineId=null;$('timelineFormCard').classList.add('hidden');$('tlTitle').value='';$('tlTime').value='';$('tlTag').value=''}
+function render(focusTimelineId=null){
+  const root=$('schedule');
+  root.innerHTML='';
+  if(!timelines.length){
+    const empty=document.createElement('section');
+    empty.className='empty-card';
+    empty.style.gridColumn='1 / -1';
+    const h=document.createElement('h3');
+    h.textContent='No timelines yet';
+    const p=document.createElement('p');
+    p.textContent='Create your first timeline — like Morning routine, Study block, or Evening reset — then add your own habits inside it.';
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='btn primary';
+    btn.textContent='+ Create your first timeline';
+    btn.addEventListener('click',()=>openTimelineForm());
+    empty.append(h,p,btn);
+    root.append(empty);
+  }else{
+    timelines.forEach((tl,idx)=>{
+      const card=document.createElement('section');
+      card.className='card';
+      const head=document.createElement('div');
+      head.className='cardhead';
+      const left=document.createElement('div');
+      const h=document.createElement('h3');
+      h.textContent=tl.title;
+      left.append(h);
+      if(tl.time){const t=document.createElement('div');t.className='time';t.textContent=tl.time;left.append(t)}
+      const right=document.createElement('div');
+      right.className='cardhead-right';
+      if(tl.tag){const pill=document.createElement('span');pill.className='pill';pill.textContent=tl.tag;right.append(pill)}
+      const actions=document.createElement('div');
+      actions.className='card-actions';
+      actions.append(
+        makeIconBtn('↑','Move timeline up',()=>moveTimeline(tl.id,-1),'',idx===0),
+        makeIconBtn('↓','Move timeline down',()=>moveTimeline(tl.id,1),'',idx===timelines.length-1),
+        makeIconBtn('✎','Edit timeline',()=>openTimelineForm(tl)),
+        makeIconBtn('×','Delete timeline',()=>deleteTimeline(tl.id),'danger')
+      );
+      right.append(actions);
+      head.append(left,right);
+      card.append(head);
+      const list=document.createElement('div');
+      list.className='timeline-tasks';
+      if(!tl.tasks.length){
+        const p=document.createElement('p');
+        p.className='habit-empty';
+        p.textContent='No habits in this timeline yet. Add your first habit below.';
+        list.append(p);
+      }else{
+        tl.tasks.forEach(task=>{
+          const wrap=document.createElement('div');
+          wrap.className='taskrow';
+          wrap.append(makeTask(task.label,task.detail,`t_${task.id}`));
+          const del=makeIconBtn('×','Remove habit',()=>removeTimelineHabit(tl.id,task.id),'danger');
+          del.style.marginTop='6px';
+          wrap.append(del);
+          list.append(wrap);
+        });
+      }
+      card.append(list);
+      const addRow=document.createElement('div');
+      addRow.className='timeline-habit-add';
+      const labelInput=document.createElement('input');
+      labelInput.className='field';
+      labelInput.maxLength=90;
+      labelInput.placeholder='Add a habit…';
+      labelInput.setAttribute('aria-label',`New habit for ${tl.title}`);
+      labelInput.dataset.habitInput=tl.id;
+      const detailInput=document.createElement('input');
+      detailInput.className='field';
+      detailInput.maxLength=140;
+      detailInput.placeholder='Note (optional)';
+      detailInput.setAttribute('aria-label',`Optional note for habit in ${tl.title}`);
+      const addBtn=document.createElement('button');
+      addBtn.type='button';
+      addBtn.className='btn primary';
+      addBtn.textContent='+ Add';
+      const submit=()=>addTimelineHabit(tl.id,labelInput.value,detailInput.value);
+      addBtn.addEventListener('click',submit);
+      labelInput.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+      detailInput.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+      addRow.append(labelInput,detailInput,addBtn);
+      card.append(addRow);
+      root.append(card);
+    });
+  }
+  renderCustom();
+  renderStats();
+  updateWater();
+  if(focusTimelineId){
+    const target=root.querySelector(`[data-habit-input="${focusTimelineId}"]`);
+    if(target)target.focus();
+  }
+}
+function renderCustom(){$('customHabits').innerHTML='';if(!customHabits.length){const p=document.createElement('p');p.className='inline-note';p.textContent='No additional habits yet. Add untimed habits here or create timelines above.';$('customHabits').append(p);return}customHabits.forEach(h=>{const wrap=document.createElement('div');wrap.className='taskrow';wrap.append(makeTask(h.label,'Personal habit',`c${h.id}`));const del=document.createElement('button');del.className='custom-remove';del.type='button';del.title='Remove habit';del.setAttribute('aria-label','Remove habit');del.textContent='×';del.addEventListener('click',()=>removeHabit(h.id));wrap.append(del);$('customHabits').append(wrap)})}
+function renderStats(){const keys=allTaskKeys(),total=keys.length,count=keys.filter(isDone).length,pct=total?Math.round(count/total*100):0;$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('countText').textContent=`${count} of ${total} tasks completed`;$('doneStat').textContent=count;$('leftStat').textContent=Math.max(0,total-count);$('dayLabel').textContent=!total?'Add a timeline below to start tracking.':pct===100?'Everything checked off. Great work!':'A little progress counts.';$('streakStat').textContent=count?'Active':'—'}
 function updateWater(){$('waterAmount').textContent=((data.water||0)/1000).toFixed(2)+' L';$('waterBar').style.width=Math.min(100,(data.water||0)/3000*100)+'%';$('waterStat').textContent=((data.water||0)/1000).toFixed(2)+' / 3 L'}
-function queueSave(){if(loadingRemote)return;data.reflection=$('reflection').value;data.priority=$('priority').value;data.mood=$('mood').value;localCache();renderStats();clearTimeout(saveTimer);if(user){status('Saving changes…');saveTimer=setTimeout(saveCloud,500)}else status('Saved on this device only · sign in for cloud sync')}
-async function saveCloud(){if(!user||!supabase)return;const payload={user_id:user.id,log_date:date,data,updated_at:new Date().toISOString()};const {error}=await supabase.from('daily_logs').upsert(payload,{onConflict:'user_id,log_date'});if(error)status('Cloud save failed: '+error.message);else status('All changes synced ✓',true)}
+function queueSave(){if(loadingRemote)return;data.reflection=$('reflection').value;data.priority=$('priority').value;data.mood=$('mood').value;localCache();renderStats();clearTimeout(saveTimer);if(user){const snap={userId:user.id,logDate:date,payloadData:JSON.parse(JSON.stringify(data))};pendingSave=snap;status('Saving changes…');saveTimer=setTimeout(()=>flushSave(),500)}else status('Saved on this device only · sign in for cloud sync')}
+async function flushSave(){clearTimeout(saveTimer);saveTimer=null;const snap=pendingSave;pendingSave=null;if(!snap||!supabase)return;await saveCloud(snap.userId,snap.logDate,snap.payloadData)}
+async function saveCloud(targetUserId=user?.id,targetDate=date,targetData=data){if(!targetUserId||!supabase)return;const updatedAt=new Date().toISOString();lastSavedAt=updatedAt;const payload={user_id:targetUserId,log_date:targetDate,data:targetData,updated_at:updatedAt};const {error}=await supabase.from('daily_logs').upsert(payload,{onConflict:'user_id,log_date'});if(error)status('Cloud save failed: '+error.message);else status('All changes synced ✓',true)}
 async function load(){loadingRemote=true;$('datePicker').value=date;if(user&&supabase){status('Loading your private cloud data…');const {data:row,error}=await supabase.from('daily_logs').select('data').eq('user_id',user.id).eq('log_date',date).maybeSingle();if(error){status('Cloud read failed: '+error.message);loadCache()}else{data=row?.data||{};localCache();fillFields();render();status('Synced · '+user.email,true)}}else{loadCache();status(configured?'Guest preview · changes stay on this device':'Add Supabase keys to enable accounts and cloud sync')}loadingRemote=false}
-async function loadSettings(){if(!user||!supabase)return;const {data:row,error}=await supabase.from('user_settings').select('settings').eq('user_id',user.id).maybeSingle();if(error){status('Could not load account settings: '+error.message);return}customHabits=Array.isArray(row?.settings?.customHabits)?row.settings.customHabits:[];renderCustom();renderStats()}
-async function saveSettings(){if(!user||!supabase){status('Sign in to save custom habits across devices.');return}const {error}=await supabase.from('user_settings').upsert({user_id:user.id,settings:{customHabits},updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)status('Could not save settings: '+error.message);else status('Your custom habits are synced ✓',true)}
-async function addHabit(){const label=$('newHabit').value.trim();if(!label)return;if(!user){status('Create a free account to save custom habits.');return}if(customHabits.length>=30){status('You can add up to 30 custom habits.');return}customHabits.push({id:crypto.randomUUID(),label});$('newHabit').value='';renderCustom();renderStats();await saveSettings()}
-async function removeHabit(id){if(!confirm('Remove this custom habit from your account?'))return;customHabits=customHabits.filter(h=>h.id!==id);renderCustom();renderStats();await saveSettings()}
-async function subscribe(){if(!user||!supabase)return;if(channel)await supabase.removeChannel(channel);channel=supabase.channel('kanth-private-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'daily_logs',filter:`user_id=eq.${user.id}`},payload=>{if(payload.new?.log_date===date){data=payload.new.data||{};localCache();fillFields();render();status('Updated from another device ✓',true)}}).on('postgres_changes',{event:'*',schema:'public',table:'user_settings',filter:`user_id=eq.${user.id}`},payload=>{if(payload.new?.user_id===user.id){customHabits=payload.new.settings?.customHabits||[];renderCustom();renderStats()}}).subscribe();}
-async function activateSession(session){user=session?.user||null;showSignedIn();if(channel&&supabase){await supabase.removeChannel(channel);channel=null}if(user){await loadSettings();await load();await subscribe()}else{customHabits=[];await load()}}
-$('datePicker').addEventListener('change',async e=>{date=e.target.value||localDate();await load();if(user)await subscribe()});
+async function loadSettings(){if(user&&supabase){const {data:row,error}=await supabase.from('user_settings').select('settings').eq('user_id',user.id).maybeSingle();if(error){status('Could not load account settings: '+error.message);loadSettingsCache();return}timelines=normalizeTimelines(row?.settings?.timelines);customHabits=normalizeCustomHabits(row?.settings?.customHabits);saveSettingsCache()}else{loadSettingsCache()}}
+async function saveSettings(successText='Your timelines and habits are synced ✓'){saveSettingsCache();if(!user||!supabase){status('Saved on this device only · sign in for cloud sync');return}const updatedAt=new Date().toISOString();lastSettingsUpdatedAt=updatedAt;const {error}=await supabase.from('user_settings').upsert({user_id:user.id,settings:{timelines,customHabits},updated_at:updatedAt},{onConflict:'user_id'});if(error)status('Could not save settings: '+error.message);else status(successText,true)}
+async function saveTimeline(){const title=$('tlTitle').value.trim(),time=$('tlTime').value.trim(),tag=$('tlTag').value.trim();if(!title){status('Enter a timeline title first.');$('tlTitle').focus();return}if(editingTimelineId){const tl=timelines.find(x=>x.id===editingTimelineId);if(tl){tl.title=title;tl.time=time;tl.tag=tag}closeTimelineForm();render();toast('Timeline updated');await saveSettings('Timeline updated ✓')}else{if(timelines.length>=30){status('You can add up to 30 timelines.');return}const id=newId();timelines.push({id,title,time,tag,tasks:[]});closeTimelineForm();render(id);toast('Timeline added');await saveSettings('Timeline saved ✓')}}
+async function deleteTimeline(id){const tl=timelines.find(x=>x.id===id);if(!tl)return;const msg=tl.tasks.length?`Delete "${tl.title}" and its ${tl.tasks.length} habit${tl.tasks.length===1?'':'s'}?`:`Delete "${tl.title}"?`;if(!confirm(msg))return;timelines=timelines.filter(x=>x.id!==id);if(editingTimelineId===id)closeTimelineForm();render();toast('Timeline deleted');await saveSettings('Timeline deleted ✓')}
+async function moveTimeline(id,dir){const idx=timelines.findIndex(x=>x.id===id),next=idx+dir;if(idx<0||next<0||next>=timelines.length)return;[timelines[idx],timelines[next]]=[timelines[next],timelines[idx]];render();await saveSettings('Timeline order saved ✓')}
+async function addTimelineHabit(tlId,rawLabel,rawDetail){const label=rawLabel.trim(),detail=rawDetail.trim();if(!label)return;const tl=timelines.find(x=>x.id===tlId);if(!tl)return;if(tl.tasks.length>=50){status('You can add up to 50 habits per timeline.');return}tl.tasks.push({id:newId(),label,detail});render(tlId);toast('Habit added');await saveSettings('Habit saved ✓')}
+async function removeTimelineHabit(tlId,taskId){const tl=timelines.find(x=>x.id===tlId);if(!tl)return;if(!confirm('Remove this habit from the timeline?'))return;tl.tasks=tl.tasks.filter(x=>x.id!==taskId);render();toast('Habit removed');await saveSettings('Habit removed ✓')}
+async function addHabit(){const label=$('newHabit').value.trim();if(!label)return;if(customHabits.length>=30){status('You can add up to 30 additional habits.');return}customHabits.push({id:newId(),label});$('newHabit').value='';renderCustom();renderStats();toast('Habit added');await saveSettings('Your custom habits are synced ✓')}
+async function removeHabit(id){if(!confirm('Remove this habit?'))return;customHabits=customHabits.filter(h=>h.id!==id);renderCustom();renderStats();toast('Habit removed');await saveSettings('Habit removed ✓')}
+async function subscribe(){if(!user||!supabase)return;if(channel)await supabase.removeChannel(channel);channel=supabase.channel('kanth-private-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'daily_logs',filter:`user_id=eq.${user.id}`},payload=>{if(payload.new?.log_date!==date)return;if(pendingSave||saveTimer)return;if(payload.new?.updated_at&&lastSavedAt&&Date.parse(payload.new.updated_at)===Date.parse(lastSavedAt))return;data=payload.new.data||{};localCache();fillFields();render();status('Updated from another device ✓',true)}).on('postgres_changes',{event:'*',schema:'public',table:'user_settings',filter:`user_id=eq.${user.id}`},payload=>{if(payload.new?.user_id!==user.id)return;if(payload.new?.updated_at&&lastSettingsUpdatedAt&&Date.parse(payload.new.updated_at)===Date.parse(lastSettingsUpdatedAt))return;timelines=normalizeTimelines(payload.new.settings?.timelines);customHabits=normalizeCustomHabits(payload.new.settings?.customHabits);saveSettingsCache();render();status('Updated from another device ✓',true)}).subscribe()}
+async function activateSession(session){const nextUserId=session?.user?.id||null;if(nextUserId===activeUserId)return;clearTimeout(saveTimer);saveTimer=null;pendingSave=null;lastSavedAt=null;lastSettingsUpdatedAt=null;activeUserId=nextUserId;user=session?.user||null;showSignedIn();closeTimelineForm();if(channel&&supabase){await supabase.removeChannel(channel);channel=null}await loadSettings();await load();if(user)await subscribe()}
+$('openTimelineFormBtn').onclick=()=>openTimelineForm();
+$('saveTimelineBtn').onclick=saveTimeline;
+$('cancelTimelineBtn').onclick=closeTimelineForm;
+$('cancelTimelineX').onclick=closeTimelineForm;
+['tlTitle','tlTime','tlTag'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')saveTimeline();if(e.key==='Escape')closeTimelineForm()}));
+$('datePicker').addEventListener('change',async e=>{const nextDate=e.target.value||localDate();if(nextDate===date)return;if(user&&pendingSave)await flushSave();date=nextDate;await load()});
 $('waterPlus').onclick=()=>{data.water=(data.water||0)+250;queueSave();updateWater()};$('waterMinus').onclick=()=>{data.water=Math.max(0,(data.water||0)-250);queueSave();updateWater()};
 ['reflection','priority','mood'].forEach(id=>$(id).addEventListener('input',queueSave));
-$('resetBtn').onclick=()=>{if(confirm('Reset all checkboxes and water for this date? Your reflection and priority will remain.')){data.tasks={};data.water=0;queueSave();render();updateWater()}};
-$('exportBtn').onclick=()=>{const lines=[`KANTH 2.0 — ${date}`,`Progress: ${Object.values(data.tasks||{}).filter(Boolean).length}/${totalTasks()}`,`Water: ${(data.water||0)/1000} L`];schedule.forEach((s,i)=>{lines.push('',s.title+' ('+s.time+')');s.tasks.forEach((t,j)=>lines.push((isDone(`s${i}t${j}`)?'[x] ':'[ ] ')+t[0]))});lines.push('','Nutrition & maintenance');nutrition.forEach((x,i)=>lines.push((isDone(`n${i}`)?'[x] ':'[ ] ')+x));grooming.forEach((x,i)=>lines.push((isDone(`g${i}`)?'[x] ':'[ ] ')+x));customHabits.forEach(h=>lines.push((isDone(`c${h.id}`)?'[x] ':'[ ] ')+h.label));lines.push('','Reflection: '+(data.reflection||''),'Tomorrow: '+(data.priority||''),'Mood: '+(data.mood||'Good'));const blob=new Blob([lines.join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kanth-2-0-${date}.txt`;a.click();URL.revokeObjectURL(a.href)};
+$('resetBtn').onclick=()=>{if(confirm('Reset all checkboxes and water for this date? Your timelines, habits, reflection and priority will remain.')){data.tasks={};data.water=0;queueSave();render();updateWater()}};
+$('exportBtn').onclick=()=>{const keys=allTaskKeys(),done=keys.filter(isDone).length;const lines=[`KANTH 2.0 — ${date}`,`Progress: ${done}/${keys.length}`,`Water: ${((data.water||0)/1000).toFixed(2)} L`];if(timelines.length){timelines.forEach(tl=>{const heading=tl.time?`${tl.title} (${tl.time})`:tl.title;lines.push('',heading);if(!tl.tasks.length)lines.push('(No habits yet)');tl.tasks.forEach(t=>lines.push((isDone(`t_${t.id}`)?'[x] ':'[ ] ')+t.label+(t.detail?` — ${t.detail}`:'')))})}else{lines.push('','(No timelines yet)')}if(customHabits.length){lines.push('','Additional habits');customHabits.forEach(h=>lines.push((isDone(`c${h.id}`)?'[x] ':'[ ] ')+h.label))}lines.push('','Reflection: '+(data.reflection||''),'Tomorrow: '+(data.priority||''),'Mood: '+(data.mood||'Good'));const blob=new Blob([lines.join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kanth-2-0-${date}.txt`;a.click();URL.revokeObjectURL(a.href)};
 $('addHabitBtn').onclick=addHabit;$('newHabit').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit()});
 $('signInBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}const email=$('email').value.trim(),password=$('password').value;if(!email||!password){status('Enter your email and password.');return}status('Signing in…');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)status(error.message)};
-$('signUpBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){status('Enter an email and a password of at least 6 characters.');return}status('Creating your free account…');const {data:res,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});if(error)status(error.message);else if(!res.session)status('Account created. Check your email to confirm, then sign in.');else status('Account created. Loading your workspace…',true)};
-$('googleBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}status('Redirecting to Google…');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)status(error.message)};
-$('signOutBtn').onclick=async()=>{if(supabase)await supabase.auth.signOut()};$('syncNowBtn').onclick=saveCloud;
+$('signUpBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){status('Enter an email and a password of at least 6 characters.');return}status('Creating your free account…');const {data:res,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl()}});if(error)status(error.message);else if(!res.session)status('Account created. Check your email to confirm, then sign in.');else status('Account created. Loading your workspace…',true)};
+$('googleBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}status('Redirecting to Google…');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirectUrl()}});if(error)status(error.message)};
+$('signOutBtn').onclick=async()=>{if(user&&pendingSave)await flushSave();if(supabase)await supabase.auth.signOut()};$('syncNowBtn').onclick=async()=>{if(pendingSave)await flushSave();else await saveCloud();if(user)await saveSettings('All changes synced ✓')};
 $('themeBtn').onclick=()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;localStorage.setItem('kanth-theme',next);$('themeBtn').textContent=next==='light'?'🌙 Dark mode':'☀️ Light mode'};
 const savedTheme=localStorage.getItem('kanth-theme')||'dark';document.documentElement.dataset.theme=savedTheme;$('themeBtn').textContent=savedTheme==='light'?'🌙 Dark mode':'☀️ Light mode';
 $('datePicker').value=date;showSignedIn();render();
-if(supabase){supabase.auth.onAuthStateChange((_event,session)=>{queueMicrotask(()=>activateSession(session))});const {data:{session}}=await supabase.auth.getSession();await activateSession(session)}else{loadCache();status('Supabase setup required for public accounts and cloud sync')}
+if(supabase){supabase.auth.onAuthStateChange((_event,session)=>{queueMicrotask(()=>activateSession(session))});const {data:{session}}=await supabase.auth.getSession();await activateSession(session)}else{loadSettingsCache();loadCache();status('Supabase setup required for public accounts and cloud sync')}
 </script>
 </body></html>

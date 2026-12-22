@@ -1,6 +1,6 @@
 # KANTH 2.0 Privacy Notes
 
-KANTH 2.0 stores account-specific habit information in a Supabase project configured by the site operator. The app stores daily checklist states, water totals, reflections, priorities, mood selections and custom habit names.
+KANTH 2.0 stores account-specific habit information in a Supabase project configured by the site operator. The app stores daily checklist states, water totals, reflections, priorities, mood selections, custom timelines and custom habit names.
 
 - Users authenticate through Supabase Auth using Google or email/password.
 - Private records are associated with the authenticated Supabase user ID.
