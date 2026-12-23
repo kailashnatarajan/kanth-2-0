@@ -1,67 +1,581 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020"><meta name="description" content="KANTH 2.0 — a free, private, cross-device habit and personal growth tracker.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0f" id="themeMeta">
+<meta name="description" content="KANTH 2.0 — a free, private, cross-device habit tracker with custom timelines, streaks, and progress analytics.">
 <title>KANTH 2.0 — Build your better day</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--panel2:#19243a;--line:#293750;--text:#edf3ff;--muted:#9eacc2;--accent:#8ee2bd;--accent-ink:#082017;--blue:#a9c2ff;--hero:#172b3b;--input:#0d1525;--shadow:0 18px 55px #0003;--radius:20px}
-:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--panel2:#edf2f8;--line:#dce4ef;--text:#152033;--muted:#65748b;--accent:#087f5b;--accent-ink:#fff;--blue:#315db5;--hero:#e5f1ed;--input:#f8fafd;--shadow:0 16px 45px #24365312}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--blue) 13%,transparent),transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1180px;margin:auto;padding:25px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;gap:13px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:950;font-size:1.05rem;letter-spacing:-.08em}.eyebrow{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:850}.top h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1;letter-spacing:-.06em;margin:2px 0}.sub{margin:3px 0 0;color:var(--muted)}.topactions,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.datebox,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.datebox{padding:9px 12px;color:var(--muted)}.datebox input{background:transparent;border:0;color:var(--text);outline:0}.btn{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--panel2);color:var(--text);font-weight:700}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.google{background:var(--panel);width:100%;justify-content:center}.btn.danger{color:#e58c85}.hero{margin:22px 0;background:linear-gradient(120deg,var(--hero),var(--panel2));border:1px solid var(--line);border-radius:25px;padding:22px;box-shadow:var(--shadow)}.herohead,.section-title,.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hero h2{font-size:1.35rem;margin:0}.big{font-size:2.25rem;font-weight:900;letter-spacing:-.06em}.muted{color:var(--muted)}.bar{height:10px;border-radius:30px;background:var(--panel2);overflow:hidden;margin:13px 0 8px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#b9e9d3);border-radius:30px;transition:width .2s}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.stat{background:color-mix(in srgb,var(--panel) 75%,transparent);border:1px solid var(--line);border-radius:15px;padding:12px}.stat b{display:block;font-size:1.35rem}.stat small{color:var(--muted)}.section-title{margin:28px 0 12px}.section-title h2{font-size:1.12rem;margin:0;letter-spacing:-.02em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:17px;min-width:0}.card h3{font-size:1rem;margin:0}.time{font-size:.78rem;color:var(--blue);font-weight:750;margin-top:3px}.pill{font-size:.7rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);padding:5px 9px;border-radius:30px;font-weight:750;white-space:nowrap}.task{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--text)}.task:first-of-type{margin-top:6px}.task input{appearance:none;flex:0 0 19px;width:19px;height:19px;border:1.5px solid var(--muted);border-radius:6px;margin:2px 0 0;display:grid;place-items:center;background:var(--input)}.task input:checked{background:var(--accent);border-color:var(--accent)}.task input:checked:after{content:'✓';color:var(--accent-ink);font-weight:950;font-size:13px}.task:has(input:checked) span{text-decoration:line-through;color:var(--muted)}.task small{display:block;color:var(--muted);font-size:.78rem}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.water{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.water strong{font-size:1.8rem;letter-spacing:-.04em}.field{width:100%;background:var(--input);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--text);outline:none}.field:focus{border-color:var(--blue)}textarea.field{min-height:85px;resize:vertical}.habit-add{display:flex;gap:8px;margin-top:12px}.habit-add .field{min-width:0}.inline-note{font-size:.78rem;color:var(--muted)}.auth{margin-top:18px}.authgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.authpane{padding:18px}.authpane p{margin:6px 0 13px}.authform{display:grid;grid-template-columns:1fr 1fr;gap:9px}.authform .wide{grid-column:1/-1}.status{font-size:.8rem;color:var(--muted);min-height:1.3em;margin-top:9px}.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.75rem;margin:11px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}.foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:28px}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:12px;font-weight:800;display:none;box-shadow:var(--shadow);z-index:5}.custom-list{margin-top:8px}.custom-remove{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:1.1rem;padding:0 5px}.taskrow{display:flex;align-items:flex-start;gap:8px}.taskrow .task{flex:1}.smallcaps{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
-.empty-card{background:var(--panel);border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;box-shadow:var(--shadow)}
-.empty-card h3{margin:0 0 6px;font-size:1.1rem}
+:root{
+  color-scheme:dark;
+  --bg:#080a0f;
+  --panel:#10141f;
+  --panel2:#171c2b;
+  --panel3:#1d2336;
+  --line:#252d43;
+  --line2:#333e5c;
+  --text:#f3f5fc;
+  --muted:#95a1ba;
+  --accent:#7c8cff;
+  --accent-soft:rgba(124,140,255,.14);
+  --accent2:#2dd4bf;
+  --accent-ink:#090b14;
+  --streak:#fb923c;
+  --streak-soft:rgba(251,146,60,.15);
+  --success:#34d399;
+  --success-soft:rgba(52,211,153,.14);
+  --danger:#f87171;
+  --hero-a:#161b34;
+  --hero-b:#0e1d26;
+  --input:#0b0e17;
+  --shadow:0 20px 55px rgba(0,0,0,.38);
+  --radius:20px;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f4f5fb;
+  --panel:#ffffff;
+  --panel2:#eef0f8;
+  --panel3:#e5e9f4;
+  --line:#dfe4f0;
+  --line2:#c8d0e3;
+  --text:#121728;
+  --muted:#5c6880;
+  --accent:#4f5be8;
+  --accent-soft:rgba(79,91,232,.11);
+  --accent2:#0d9488;
+  --accent-ink:#ffffff;
+  --streak:#ea580c;
+  --streak-soft:rgba(234,88,12,.12);
+  --success:#059669;
+  --success-soft:rgba(5,150,105,.12);
+  --danger:#dc2626;
+  --hero-a:#ecefff;
+  --hero-b:#e8faf6;
+  --input:#f8f9fd;
+  --shadow:0 16px 40px rgba(24,36,68,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 75% 45% at 12% -5%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 58%),
+    radial-gradient(ellipse 60% 40% at 92% 4%,color-mix(in srgb,var(--accent2) 13%,transparent),transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-variant-numeric:tabular-nums;
+  padding-bottom:88px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.42;cursor:not-allowed}
+.wrap{max-width:1180px;margin:auto;padding:24px 20px 56px}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:13px;align-items:center}
+.logo{
+  width:48px;height:48px;border-radius:15px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;display:grid;place-items:center;
+  font-weight:950;font-size:1.08rem;letter-spacing:-.06em;
+  box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 36%,transparent);
+}
+.eyebrow{font-size:.69rem;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);font-weight:850}
+.eyebrow.streak-text{color:var(--streak)}
+.eyebrow.teal-text{color:var(--accent2)}
+.top h1{font-size:clamp(1.65rem,4.5vw,2.35rem);line-height:1.08;letter-spacing:-.055em;margin:2px 0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+.topactions,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Quick Jump Nav */
+.jumpnav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0}
+.jumpnav a{
+  text-decoration:none;font-size:.8rem;font-weight:700;color:var(--muted);
+  padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 80%,transparent);
+  transition:border-color .16s,color .16s,background .16s;
+}
+.jumpnav a:hover{color:var(--text);border-color:var(--accent);background:var(--accent-soft)}
+
+/* Base Surfaces & Controls */
+.datebox,.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.datebox{padding:8px 12px;color:var(--muted);display:flex;align-items:center;gap:6px;border-radius:13px}
+.datebox input{background:transparent;border:0;color:var(--text);outline:0;font-weight:600}
+.btn{
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 13px;
+  background:var(--panel2);
+  color:var(--text);
+  font-weight:700;
+  font-size:.88rem;
+  transition:border-color .16s,background .16s,transform .12s;
+}
+.btn:hover:not(:disabled){border-color:var(--accent);background:var(--panel3)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.primary{
+  background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 72%,var(--accent2)));
+  border-color:transparent;
+  color:#fff;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 28%,transparent);
+}
+.btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+.btn.google{background:var(--panel);width:100%;justify-content:center;display:flex;align-items:center;gap:8px}
+.btn.danger{color:var(--danger)}
+.btn.danger:hover:not(:disabled){border-color:color-mix(in srgb,var(--danger) 55%,transparent)}
+.btn.sm{padding:6px 10px;font-size:.79rem;border-radius:10px}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.active-toggle{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* Hero */
+.hero{
+  margin:20px 0;
+  background:linear-gradient(130deg,var(--hero-a),var(--hero-b));
+  border:1px solid var(--line2);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.herohead,.section-title,.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero h2{font-size:1.35rem;margin:2px 0 0;letter-spacing:-.025em}
+.big{font-size:2.35rem;font-weight:950;letter-spacing:-.06em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--panel) 80%,var(--line));overflow:hidden;margin:13px 0 9px}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .28s ease}
+.bar.water-bar span{background:linear-gradient(90deg,#38bdf8,var(--accent2))}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.stat{
+  background:color-mix(in srgb,var(--panel) 78%,transparent);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px 13px;
+}
+.stat b{display:block;font-size:1.35rem;letter-spacing:-.03em}
+.stat b.streak-val{color:var(--streak)}
+.stat b.success-val{color:var(--success)}
+.stat small{color:var(--muted);font-size:.78rem}
+
+/* Weekly Strip */
+.week-wrap{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+}
+.week-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day-chip{
+  border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 78%,transparent);
+  border-radius:14px;
+  padding:9px 6px;
+  text-align:center;
+  color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:border-color .16s,transform .12s,background .16s;
+}
+.day-chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.day-chip .dow{font-size:.69rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.day-chip .dom{font-size:.98rem;font-weight:850;color:var(--text)}
+.day-chip .dot{
+  width:22px;height:22px;border-radius:999px;
+  display:grid;place-items:center;font-size:.72rem;font-weight:900;
+  border:1.5px dashed var(--line2);color:var(--muted);
+}
+.day-chip.partial{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}
+.day-chip.partial .dot{border:0;background:var(--accent);color:#fff}
+.day-chip.done{border-color:color-mix(in srgb,var(--success) 55%,transparent);background:var(--success-soft)}
+.day-chip.done .dot{border:0;background:var(--success);color:#06231a}
+.day-chip.today{box-shadow:0 0 0 2px var(--accent)}
+.day-chip.selected{border-color:var(--streak);box-shadow:0 0 0 2px var(--streak)}
+.day-chip.future{opacity:.55}
+
+/* Section Titles */
+.section-title{margin:28px 0 12px;scroll-margin-top:16px}
+.section-title h2{font-size:1.15rem;margin:0;letter-spacing:-.025em}
+
+/* Dashboard */
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{
+  border:0;background:transparent;color:var(--muted);
+  padding:5px 11px;border-radius:8px;font-size:.78rem;font-weight:750;
+  transition:background .15s,color .15s;
+}
+.seg button.active{background:var(--accent);color:#fff}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{padding:15px 16px}
+.kpi-label{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi-val{font-size:1.7rem;font-weight:900;letter-spacing:-.04em;margin:4px 0 2px}
+.kpi-sub{font-size:.78rem;color:var(--muted)}
+.kpi.streak-kpi{border-color:color-mix(in srgb,var(--streak) 35%,var(--line));background:linear-gradient(155deg,var(--streak-soft),var(--panel))}
+.kpi.streak-kpi .kpi-val{color:var(--streak)}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chart-card{padding:17px}
+.chart-wrap{width:100%;height:175px;margin-top:10px}
+.chart-wrap svg{width:100%;height:100%;display:block;overflow:visible}
+.chart-note{font-size:.78rem;color:var(--muted);margin-top:6px;min-height:1.25em}
+.tl-breakdown{margin-top:14px;padding:16px 17px}
+.tl-break-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:10px}
+.tl-break-item{font-size:.84rem}
+.tl-break-row{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.tl-break-item .bar{height:7px;margin:0}
+
+/* Cards & Timelines */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{padding:17px;min-width:0;transition:border-color .18s}
+.card:hover{border-color:var(--line2)}
+.card h3{font-size:1.02rem;margin:0;letter-spacing:-.015em}
+.time{font-size:.78rem;color:var(--accent2);font-weight:750;margin-top:3px}
+.pill{
+  font-size:.69rem;color:var(--accent);
+  background:var(--accent-soft);
+  padding:4px 9px;border-radius:999px;font-weight:750;white-space:nowrap;
+}
+.pill.prog{color:var(--success);background:var(--success-soft)}
+.pill.streak{color:var(--streak);background:var(--streak-soft)}
+.pill.days{color:var(--muted);background:var(--panel2);font-size:.66rem;padding:2px 7px;display:inline-block;margin-top:3px}
+
+/* Tasks & Inline Editing */
+.task{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid var(--line);color:var(--text)}
+.task input[type="checkbox"]{
+  appearance:none;flex:0 0 19px;width:19px;height:19px;
+  border:1.5px solid var(--line2);border-radius:6px;margin:2px 0 0;
+  display:grid;place-items:center;background:var(--input);
+  transition:background .15s,border-color .15s;
+}
+.task input[type="checkbox"]:hover:not(:disabled){border-color:var(--accent)}
+.task input[type="checkbox"]:checked{background:var(--success);border-color:var(--success)}
+.task input[type="checkbox"]:checked:after{content:'✓';color:#06231a;font-weight:950;font-size:12px}
+.task input[type="checkbox"]:disabled{cursor:not-allowed;opacity:.68}
+.task.locked{cursor:default}
+.lock-banner{
+  margin-top:14px;
+  padding:10px 13px;
+  border-radius:13px;
+  border:1px solid color-mix(in srgb,var(--streak) 45%,var(--line));
+  background:var(--streak-soft);
+  color:var(--text);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:.84rem;font-weight:600;
+}
+.lock-banner.future{
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  background:var(--accent-soft);
+}
+.task-text{min-width:0;flex:1}
+.task:has(input:checked) .task-label{text-decoration:line-through;color:var(--muted)}
+.task small{display:block;color:var(--muted);font-size:.78rem;margin-top:1px}
+.taskrow{display:flex;align-items:flex-start;gap:4px}
+.taskrow .task{flex:1;min-width:0}
+.taskrow-btns{display:flex;align-items:center;gap:2px;margin-top:6px;flex-shrink:0}
+.habit-edit-box{
+  border-top:1px solid var(--line);
+  padding:10px 0 8px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.habit-edit-fields{display:grid;grid-template-columns:1.25fr 1fr;gap:7px}
+.habit-edit-fields .field{padding:8px 10px;font-size:.86rem}
+.day-picker{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.day-picker-label{font-size:.75rem;color:var(--muted);font-weight:700;margin-right:3px}
+.day-pill{
+  border:1px solid var(--line);
+  background:var(--input);
+  color:var(--muted);
+  border-radius:8px;
+  padding:4px 8px;
+  font-size:.74rem;
+  font-weight:800;
+  min-width:30px;
+  text-align:center;
+  transition:background .14s,border-color .14s,color .14s;
+}
+.day-pill.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+/* Empty State & Timeline Form */
+.empty-card{
+  background:var(--panel);border:1.5px dashed var(--line2);
+  border-radius:var(--radius);padding:36px 20px;text-align:center;box-shadow:var(--shadow);
+}
+.empty-card h3{margin:0 0 6px;font-size:1.12rem}
 .empty-card p{margin:0 auto 16px;max-width:460px;color:var(--muted);font-size:.9rem}
 .timeline-form{margin-bottom:14px;padding:17px}
 .timeline-form-grid{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:9px;margin:10px 0 12px}
-.card-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.icon-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:9px;width:29px;height:29px;display:grid;place-items:center;font-size:.95rem;padding:0;transition:background .15s,color .15s,border-color .15s}
+.card-actions{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.icon-btn{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  border-radius:8px;width:27px;height:27px;display:grid;place-items:center;
+  font-size:.92rem;padding:0;transition:background .14s,color .14s,border-color .14s;
+}
 .icon-btn:hover:not(:disabled){background:var(--panel2);color:var(--text);border-color:var(--line)}
-.icon-btn.danger:hover:not(:disabled){color:#e58c85;border-color:#e58c8555}
+.icon-btn.danger:hover:not(:disabled){color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
 .timeline-tasks{margin-top:6px}
 .habit-empty{margin:10px 0 6px;font-size:.82rem;color:var(--muted)}
+.offday-note{margin:6px 0 2px;font-size:.77rem;color:var(--muted);font-style:italic}
 .timeline-habit-add{display:grid;grid-template-columns:1.25fr 1fr auto;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.timeline-habit-add .field{padding:9px 11px;font-size:.88rem;min-width:0}
-.timeline-habit-add .btn{padding:9px 13px;font-size:.88rem}
-.hydration-card{padding:17px}
-.cardhead-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:760px){.wrap{padding:18px 13px 45px}.grid,.two,.authgrid,.timeline-form-grid,.timeline-habit-add{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:17px}.card{padding:14px}.authform{grid-template-columns:1fr}.authform .wide{grid-column:auto}.big{font-size:1.9rem}}
+.timeline-habit-add .field{padding:9px 11px;font-size:.86rem;min-width:0}
+.timeline-habit-add .btn{padding:8px 13px;font-size:.86rem}
+.cardhead-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 
-.social-dock{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 16px 8px;background:color-mix(in srgb,var(--panel) 91%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);box-shadow:0 -10px 35px #0002}
+/* Hydration & Water Target */
+.hydration-card{padding:17px}
+.water{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.water strong{font-size:1.85rem;letter-spacing:-.04em}
+.water-target-panel{
+  margin-top:12px;padding:12px;border-radius:14px;
+  background:var(--panel2);border:1px solid var(--line);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.water-target-panel .field{width:96px;padding:7px 9px;font-size:.88rem}
+
+/* Forms */
+.field{
+  width:100%;background:var(--input);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;color:var(--text);outline:none;
+  transition:border-color .15s;
+}
+.field:focus{border-color:var(--accent)}
+textarea.field{min-height:85px;resize:vertical}
+.habit-add{display:flex;gap:8px;margin-top:12px}
+.habit-add .field{min-width:0}
+.inline-note{font-size:.79rem;color:var(--muted)}
+.custom-list{margin-top:8px}
+
+/* Auth */
+.auth{margin-top:18px}
+.authgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+.authpane{padding:18px}
+.authpane p{margin:6px 0 13px}
+.authform{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.status{font-size:.8rem;color:var(--muted);min-height:1.3em;margin-top:9px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.74rem;margin:11px 0}
+.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+
+/* Footer & Toast */
+.foot{text-align:center;color:var(--muted);font-size:.78rem;margin-top:28px}
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:84px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#fff;padding:10px 16px;border-radius:12px;
+  font-weight:800;font-size:.88rem;display:none;box-shadow:var(--shadow);z-index:30;
+}
+.social-dock{
+  position:fixed;z-index:20;left:0;right:0;bottom:0;
+  padding:10px 16px 8px;
+  background:color-mix(in srgb,var(--panel) 90%,transparent);
+  backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+  box-shadow:0 -10px 35px rgba(0,0,0,.18);
+}
 .social-links{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,42px)}
 .social-link{width:34px;height:34px;display:grid;place-items:center;color:var(--muted);border-radius:9px;transition:color .18s,background .18s,transform .18s}
 .social-link:hover,.social-link:focus-visible{color:var(--accent);background:var(--panel2);transform:translateY(-2px);outline:none}
-.social-link svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.social-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .social-link .fill-icon{fill:currentColor;stroke:none}
-.social-copy{text-align:center;color:var(--muted);font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;margin-top:5px}
-body{padding-bottom:82px}
-@media(max-width:480px){.social-dock{padding:8px 10px 7px}.social-links{gap:clamp(15px,6vw,26px)}.social-link{width:30px;height:30px}.social-link svg{width:21px;height:21px}.social-copy{font-size:10px}}
+.social-copy{text-align:center;color:var(--muted);font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;margin-top:4px}
 
+@media(max-width:900px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .tl-break-list{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .wrap{padding:16px 13px 44px}
+  .grid,.chart-grid,.authgrid,.timeline-form-grid,.timeline-habit-add,.habit-edit-fields{grid-template-columns:1fr}
+  .stats,.kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:17px}
+  .card{padding:14px}
+  .authform{grid-template-columns:1fr}
+  .big{font-size:1.95rem}
+  .week-strip{gap:5px}
+  .day-chip{padding:7px 3px}
+  .day-chip .dom{font-size:.86rem}
+  .habit-add{flex-direction:column}
+}
+@media(max-width:480px){
+  .social-dock{padding:8px 10px 7px}
+  .social-links{gap:clamp(15px,6vw,26px)}
+  .social-link{width:30px;height:30px}
+  .social-link svg{width:20px;height:20px}
+  .social-copy{font-size:10px}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="top">
-  <div class="brand"><div class="logo">K2</div><div><div class="eyebrow">Your personal growth workspace</div><h1>KANTH <span style="color:var(--accent)">2.0</span></h1><p class="sub">Build discipline. Track progress. Keep showing up.</p></div></div>
-  <div class="topactions"><button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">☀️ Light mode</button><label class="datebox">📅 <input type="date" id="datePicker" aria-label="Choose tracker date"></label></div>
+  <div class="brand">
+    <div class="logo">K2</div>
+    <div>
+      <div class="eyebrow">Your personal growth workspace</div>
+      <h1>KANTH <span style="color:var(--accent)">2.0</span></h1>
+      <p class="sub">Build discipline. Track streaks. Keep showing up.</p>
+    </div>
+  </div>
+  <div class="topactions">
+    <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme">☀️ Light mode</button>
+    <button class="btn sm hidden" id="todayBtn" type="button">↩ Today</button>
+    <label class="datebox">📅 <input type="date" id="datePicker" aria-label="Choose tracker date"></label>
+  </div>
 </header>
+
+<nav class="jumpnav" aria-label="Page sections">
+  <a href="#progressSection">Progress</a>
+  <a href="#dashboardSection">Dashboard</a>
+  <a href="#timelinesSection">Timelines</a>
+  <a href="#hydrationSection">Hydration</a>
+  <a href="#reflectionSection">Reflection</a>
+</nav>
+
 <section class="auth authgrid">
   <div class="card authpane" id="authCard">
-    <div class="cardhead"><div><div class="eyebrow">Free account</div><h3 id="authTitle">Your progress, everywhere</h3></div><span class="pill" id="accountState">Guest preview</span></div>
-    <p class="muted" style="font-size:.86rem">Create a free account to keep your habits private and synced across your phone, tablet and computer.</p>
+    <div class="cardhead">
+      <div><div class="eyebrow">Free account</div><h3 id="authTitle">Your progress, everywhere</h3></div>
+      <span class="pill" id="accountState">Guest preview</span>
+    </div>
+    <p class="muted" style="font-size:.86rem">Create a free account to keep your timelines, streaks, and notes private and synced across your phone, tablet and computer.</p>
     <div id="authForm">
       <button class="btn google" id="googleBtn" type="button">◎ Continue with Google</button>
       <div class="divider">or use email</div>
-      <div class="authform"><input class="field" id="email" type="email" autocomplete="email" placeholder="Email address"><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Password (6+ characters)"><button class="btn primary" id="signUpBtn" type="button">Create free account</button><button class="btn" id="signInBtn" type="button">Sign in</button></div>
+      <div class="authform">
+        <input class="field" id="email" type="email" autocomplete="email" placeholder="Email address">
+        <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Password (6+ characters)">
+        <button class="btn primary" id="signUpBtn" type="button">Create free account</button>
+        <button class="btn" id="signInBtn" type="button">Sign in</button>
+      </div>
     </div>
-    <div id="signedInPanel" class="hidden"><p class="muted" id="signedInEmail"></p><div class="actions"><button class="btn" id="syncNowBtn" type="button">Sync now</button><button class="btn danger" id="signOutBtn" type="button">Sign out</button></div></div>
-    <div class="status" id="syncStatus" role="status" aria-live="polite">Set up Supabase to enable cloud accounts.</div>
+    <div id="signedInPanel" class="hidden">
+      <p class="muted" id="signedInEmail"></p>
+      <div class="actions">
+        <button class="btn" id="syncNowBtn" type="button">Sync now</button>
+        <button class="btn danger" id="signOutBtn" type="button">Sign out</button>
+      </div>
+    </div>
+    <div class="status" id="syncStatus" role="status" aria-live="polite">Checking connection…</div>
   </div>
-  <div class="card authpane"><div class="eyebrow">Private by design</div><h3>One account. Your own space.</h3><p class="muted" style="font-size:.86rem">Your checklists, notes, water log and custom habits belong to your account. Other members cannot view or edit them.</p><div class="actions"><span class="pill">🔒 Private data</span><span class="pill">☁️ Cloud sync</span><span class="pill">📱 Mobile ready</span></div><p class="inline-note" style="margin-top:14px">You can explore in guest preview. Sign in to enable cross-device sync.</p></div>
+  <div class="card authpane">
+    <div class="eyebrow teal-text">Private by design</div>
+    <h3>One account. Your own space.</h3>
+    <p class="muted" style="font-size:.86rem">Your timelines, recurring habits, streaks, water goal, and reflections belong strictly to your account. Nobody else can view or edit them.</p>
+    <div class="actions">
+      <span class="pill">🔒 Private data</span>
+      <span class="pill prog">🔥 Streaks & charts</span>
+      <span class="pill streak">☁️ Cloud sync</span>
+    </div>
+    <p class="inline-note" style="margin-top:14px">You can build and track everything right now in guest preview. Sign in anytime to sync across devices.</p>
+  </div>
 </section>
-<section class="hero"><div class="herohead"><div><div class="eyebrow">Daily execution</div><h2 id="welcome">Today's progress</h2></div><div><span class="big" id="percent">0%</span><span class="muted"> complete</span></div></div><div class="bar"><span id="progressBar"></span></div><div class="herohead"><span class="muted" id="countText">0 of 0 tasks completed</span><span class="muted" id="dayLabel">A little progress counts.</span></div><div class="stats"><div class="stat"><b id="doneStat">0</b><small>Completed</small></div><div class="stat"><b id="leftStat">0</b><small>Remaining</small></div><div class="stat"><b id="waterStat">0 / 3 L</b><small>Water intake</small></div><div class="stat"><b id="streakStat">—</b><small>Daily activity</small></div></div></section>
-<div class="section-title"><h2>Today's timelines</h2><div class="actions"><button class="btn primary" id="openTimelineFormBtn" type="button">+ Add timeline</button><button class="btn" id="resetBtn" type="button">Reset this day</button><button class="btn" id="exportBtn" type="button">Export report</button></div></div>
+
+<section class="hero" id="progressSection">
+  <div class="herohead">
+    <div>
+      <div class="eyebrow">Daily execution</div>
+      <h2 id="welcome">Today's progress</h2>
+    </div>
+    <div><span class="big" id="percent">0%</span><span class="muted"> complete</span></div>
+  </div>
+  <div class="bar"><span id="progressBar"></span></div>
+  <div class="herohead">
+    <span class="muted" id="countText">0 of 0 tasks completed</span>
+    <span class="muted" id="dayLabel">Add a timeline below to start tracking.</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="doneStat" class="success-val">0</b><small>Completed</small></div>
+    <div class="stat"><b id="leftStat">0</b><small>Remaining</small></div>
+    <div class="stat"><b id="waterStat">0.00 / 3 L</b><small>Water intake</small></div>
+    <div class="stat"><b id="streakStat" class="streak-val">0 days</b><small>Current streak</small></div>
+  </div>
+  <div class="lock-banner hidden" id="lockBanner" role="status" aria-live="polite">
+    <span id="lockBannerText">🔒 Past day locked — view only.</span>
+    <button class="btn sm primary" id="lockGoTodayBtn" type="button">↩ Go to today</button>
+  </div>
+  <div class="week-wrap">
+    <div class="week-head">
+      <span class="eyebrow streak-text" id="weekLabel">This week</span>
+      <span class="inline-note">Click any day to jump to it</span>
+    </div>
+    <div class="week-strip" id="weekStrip" aria-label="Weekly streak tracker"></div>
+  </div>
+</section>
+
+<div class="section-title" id="dashboardSection">
+  <h2>Progress dashboard</h2>
+  <div class="seg" role="group" aria-label="Dashboard timeframe">
+    <button type="button" id="range7Btn" class="active">7 days</button>
+    <button type="button" id="range30Btn">30 days</button>
+  </div>
+</div>
+<div class="kpi-grid">
+  <div class="card kpi streak-kpi">
+    <div class="kpi-label">Current streak</div>
+    <div class="kpi-val" id="kpiCurrentStreak">🔥 0</div>
+    <div class="kpi-sub" id="kpiCurrentStreakSub">Complete a habit to start</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label">Best streak</div>
+    <div class="kpi-val" id="kpiBestStreak">0 days</div>
+    <div class="kpi-sub">Longest active run</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label" id="kpiAvgLabel">Avg completion (7d)</div>
+    <div class="kpi-val" id="kpiAvgPct">0%</div>
+    <div class="kpi-sub" id="kpiActiveDays">0 active days</div>
+  </div>
+  <div class="card kpi">
+    <div class="kpi-label" id="kpiWaterLabel">Avg water (7d)</div>
+    <div class="kpi-val" id="kpiAvgWater">0.00 L</div>
+    <div class="kpi-sub" id="kpiWaterGoalHit">0 days hit target</div>
+  </div>
+</div>
+<div class="chart-grid">
+  <section class="card chart-card">
+    <div class="cardhead">
+      <div><h3>Habit completion</h3><div class="inline-note">Daily % of scheduled habits done</div></div>
+      <span class="pill" id="habitChartRangePill">Last 7 days</span>
+    </div>
+    <div class="chart-wrap" id="habitChart"></div>
+    <div class="chart-note" id="habitChartNote">Hover or tap a bar to inspect a day.</div>
+  </section>
+  <section class="card chart-card">
+    <div class="cardhead">
+      <div><h3>Hydration trend</h3><div class="inline-note">Dashed line shows your daily target</div></div>
+      <span class="pill prog" id="waterChartTargetPill">Target: 3.0 L</span>
+    </div>
+    <div class="chart-wrap" id="waterChart"></div>
+    <div class="chart-note" id="waterChartNote">Hover or tap a bar to inspect water intake.</div>
+  </section>
+</div>
+<section class="card tl-breakdown hidden" id="tlBreakdownCard">
+  <div class="cardhead">
+    <h3>Today by timeline</h3>
+    <span class="inline-note" id="tlBreakSub"></span>
+  </div>
+  <div class="tl-break-list" id="tlBreakList"></div>
+</section>
+
+<div class="section-title" id="timelinesSection">
+  <h2>Today's timelines</h2>
+  <div class="actions">
+    <button class="btn ghost sm hidden" id="toggleOffdayBtn" type="button">Show off-day habits</button>
+    <button class="btn primary" id="openTimelineFormBtn" type="button">+ Add timeline</button>
+    <button class="btn" id="resetBtn" type="button">Reset this day</button>
+    <button class="btn" id="exportBtn" type="button">Export report</button>
+  </div>
+</div>
 <section class="card timeline-form hidden" id="timelineFormCard" aria-label="Create or edit timeline">
-  <div class="cardhead"><h3 id="timelineFormTitle">Add timeline</h3><button class="icon-btn" id="cancelTimelineX" type="button" aria-label="Close timeline form">×</button></div>
+  <div class="cardhead">
+    <h3 id="timelineFormTitle">Add timeline</h3>
+    <button class="icon-btn" id="cancelTimelineX" type="button" aria-label="Close timeline form">×</button>
+  </div>
   <div class="timeline-form-grid">
     <input class="field" id="tlTitle" maxlength="60" placeholder="Timeline title (e.g. Morning routine)">
     <input class="field" id="tlTime" maxlength="40" placeholder="Time range (optional, e.g. 6:00–7:00 AM)">
@@ -73,14 +587,79 @@ body{padding-bottom:82px}
   </div>
 </section>
 <div class="grid" id="schedule"></div>
-<div class="section-title"><h2>Hydration</h2><span class="muted">Track your water intake.</span></div>
-<section class="card hydration-card"><div class="cardhead"><div><h3>💧 Water tracker</h3><div class="time">Suggested target: 3 litres</div></div><span class="pill">Hydration</span></div><div class="water"><strong id="waterAmount">0.00 L</strong><button class="btn" id="waterMinus" type="button">− 250 ml</button><button class="btn primary" id="waterPlus" type="button">+ 250 ml</button></div><div class="bar"><span id="waterBar"></span></div><small class="inline-note">Spread water through the day. Adjust for your needs, activity and climate; don't force excess water.</small></section>
-<div class="section-title"><h2>My additional habits</h2><span class="muted">Optional habits without a timeline.</span></div>
-<section class="card"><p class="muted" style="margin-top:0;font-size:.85rem">Add any extra daily habits that do not belong to a specific timeline. They appear every day.</p><div id="customHabits" class="custom-list"></div><div class="habit-add"><input class="field" id="newHabit" maxlength="90" placeholder="e.g. 20 minutes of drawing"><button class="btn primary" id="addHabitBtn" type="button">Add habit</button></div></section>
-<div class="section-title"><h2>Daily reflection</h2><span class="muted">Close the day intentionally.</span></div>
-<section class="card"><label class="muted" for="reflection">What did I learn, achieve or improve today?</label><textarea class="field" id="reflection" placeholder="A small win counts..."></textarea><div style="height:12px"></div><label class="muted" for="priority">Tomorrow's most important priority</label><input class="field" id="priority" placeholder="The one thing I want to make progress on..."><div style="height:12px"></div><label class="muted" for="mood">How did today feel?</label><select class="field" id="mood"><option>Good</option><option>Excellent</option><option>Average</option><option>Challenging</option></select><p class="inline-note">When signed in, your checklist and notes sync to your private cloud account.</p></section>
+
+<div class="section-title" id="hydrationSection">
+  <h2>Hydration</h2>
+  <span class="muted">Customise your daily water goal.</span>
+</div>
+<section class="card hydration-card">
+  <div class="cardhead">
+    <div>
+      <h3>💧 Water tracker</h3>
+      <div class="time" id="waterTargetLabel">Daily target: 3.00 litres</div>
+    </div>
+    <div class="actions">
+      <button class="btn sm ghost" id="editWaterTargetBtn" type="button">Edit target</button>
+      <span class="pill prog" id="waterPctPill">0%</span>
+    </div>
+  </div>
+  <div class="water">
+    <strong id="waterAmount">0.00 L</strong>
+    <button class="btn" id="waterMinus" type="button">− 250 ml</button>
+    <button class="btn primary" id="waterPlus" type="button">+ 250 ml</button>
+  </div>
+  <div class="water-target-panel hidden" id="waterTargetPanel">
+    <span class="inline-note" style="font-weight:700">Target (L):</span>
+    <input class="field" id="waterTargetInput" type="number" min="0.5" max="10" step="0.25" value="3">
+    <button class="btn sm ghost" type="button" data-water-preset="2">2 L</button>
+    <button class="btn sm ghost" type="button" data-water-preset="2.5">2.5 L</button>
+    <button class="btn sm ghost" type="button" data-water-preset="3">3 L</button>
+    <button class="btn sm ghost" type="button" data-water-preset="4">4 L</button>
+    <button class="btn sm primary" id="saveWaterTargetBtn" type="button">Save</button>
+    <button class="btn sm" id="cancelWaterTargetBtn" type="button">Cancel</button>
+  </div>
+  <div class="bar water-bar"><span id="waterBar"></span></div>
+  <small class="inline-note">Spread water through the day. Adjust for your needs, activity and climate; don't force excess water.</small>
+</section>
+
+<div class="section-title">
+  <h2>My additional habits</h2>
+  <span class="muted">Optional habits without a timeline.</span>
+</div>
+<section class="card">
+  <p class="muted" style="margin-top:0;font-size:.85rem">Add any extra daily or recurring habits that don't belong to a specific timeline. Click ✎ on any habit to edit its name or recurring days.</p>
+  <div id="customHabits" class="custom-list"></div>
+  <div class="habit-add">
+    <input class="field" id="newHabit" maxlength="90" placeholder="e.g. 20 minutes of drawing">
+    <button class="btn primary" id="addHabitBtn" type="button">Add habit</button>
+  </div>
+</section>
+
+<div class="section-title" id="reflectionSection">
+  <h2>Daily reflection</h2>
+  <span class="muted">Close the day intentionally.</span>
+</div>
+<section class="card">
+  <label class="muted" for="reflection">What did I learn, achieve or improve today?</label>
+  <textarea class="field" id="reflection" placeholder="A small win counts..."></textarea>
+  <div style="height:12px"></div>
+  <label class="muted" for="priority">Tomorrow's most important priority</label>
+  <input class="field" id="priority" placeholder="The one thing I want to make progress on...">
+  <div style="height:12px"></div>
+  <label class="muted" for="mood">How did today feel?</label>
+  <select class="field" id="mood">
+    <option>Good</option>
+    <option>Excellent</option>
+    <option>Average</option>
+    <option>Challenging</option>
+  </select>
+  <p class="inline-note">When signed in, your checklist, streaks, targets and notes sync to your private cloud account.</p>
+</section>
+
 <p class="foot">KANTH 2.0 is free to use. Your private data is protected by database-level access policies. Keep sleep, recovery and balanced habits a priority.</p>
-</main><nav class="social-dock" aria-label="Social media links">
+</main>
+
+<nav class="social-dock" aria-label="Social media links">
   <div class="social-links">
     <a class="social-link" href="https://www.instagram.com/kailash_.kanth_.pvt/" target="_blank" rel="noopener noreferrer" aria-label="Instagram personal profile" title="Instagram — personal profile">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" class="fill-icon"/></svg>
@@ -100,168 +679,1443 @@ body{padding-bottom:82px}
   </div>
   <div class="social-copy">© 2026 N.KAILASH. All rights reserved.</div>
 </nav>
+
 <div class="toast" id="toast">Saved</div>
+
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+
 const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_');
-const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
-const $=id=>document.getElementById(id);
-const localDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const newId=()=>globalThis.crypto?.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`;
-let date=localDate(),data={},user=null,channel=null,saveTimer=null,pendingSave=null,toastTimer=null,loadingRemote=false,timelines=[],customHabits=[],editingTimelineId=null,lastSavedAt=null,lastSettingsUpdatedAt=null,activeUserId='__init__';
-const redirectUrl=()=>location.origin+location.pathname;
-const cacheKey=(uid=user?.id||'guest',d=date)=>`kanth20:${uid}:${d}`;
-const settingsCacheKey=(uid=user?.id||'guest')=>`kanth20:${uid}:settings`;
-function toast(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.style.display='none'},2200)}
-function status(message,good=false){$('syncStatus').textContent=message;$('syncStatus').style.color=good?'var(--accent)':'var(--muted)'}
-function normalizeTimelines(raw){if(!Array.isArray(raw))return[];return raw.filter(t=>t&&typeof t==='object'&&typeof t.title==='string'&&t.title.trim()).map(t=>({id:typeof t.id==='string'&&t.id?t.id:newId(),title:t.title.trim(),time:typeof t.time==='string'?t.time.trim():'',tag:typeof t.tag==='string'?t.tag.trim():'',tasks:Array.isArray(t.tasks)?t.tasks.filter(x=>x&&typeof x==='object'&&typeof x.label==='string'&&x.label.trim()).map(x=>({id:typeof x.id==='string'&&x.id?x.id:newId(),label:x.label.trim(),detail:typeof x.detail==='string'?x.detail.trim():''})):[]}))}
-function normalizeCustomHabits(raw){if(!Array.isArray(raw))return[];return raw.filter(h=>h&&typeof h==='object'&&typeof h.label==='string'&&h.label.trim()).map(h=>({id:typeof h.id==='string'&&h.id?h.id:newId(),label:h.label.trim()}))}
-function allTaskKeys(){const keys=[];timelines.forEach(tl=>tl.tasks.forEach(t=>keys.push(`t_${t.id}`)));customHabits.forEach(h=>keys.push(`c${h.id}`));return keys}
-function isDone(k){return !!(data.tasks&&data.tasks[k])}
-function localCache(){try{localStorage.setItem(cacheKey(),JSON.stringify(data))}catch{}}
-function loadCache(){try{data=JSON.parse(localStorage.getItem(cacheKey())||'{}')}catch{data={}};if(!data||typeof data!=='object')data={};fillFields();render()}
-function saveSettingsCache(){try{localStorage.setItem(settingsCacheKey(),JSON.stringify({timelines,customHabits}))}catch{}}
-function loadSettingsCache(){try{const parsed=JSON.parse(localStorage.getItem(settingsCacheKey())||'{}');timelines=normalizeTimelines(parsed?.timelines);customHabits=normalizeCustomHabits(parsed?.customHabits)}catch{timelines=[];customHabits=[]}}
-function fillFields(){$('reflection').value=data.reflection||'';$('priority').value=data.priority||'';$('mood').value=data.mood||'Good'}
-function showSignedIn(){const signed=!!user;$('authForm').classList.toggle('hidden',signed);$('signedInPanel').classList.toggle('hidden',!signed);$('accountState').textContent=signed?'Signed in':'Guest preview';$('authTitle').textContent=signed?'Your private workspace':'Your progress, everywhere';$('signedInEmail').textContent=user?.email||''}
-function toggle(key,done){if(!data.tasks||typeof data.tasks!=='object')data.tasks={};if(done)data.tasks[key]=true;else delete data.tasks[key];queueSave()}
-function makeTask(label,detail,key){const row=document.createElement('label');row.className='task';const cb=document.createElement('input');cb.type='checkbox';cb.checked=isDone(key);cb.addEventListener('change',()=>toggle(key,cb.checked));const text=document.createElement('span');text.textContent=label;if(detail){const small=document.createElement('small');small.textContent=detail;text.append(small)}row.append(cb,text);return row}
-function makeIconBtn(text,label,onClick,extraClass='',disabled=false){const btn=document.createElement('button');btn.type='button';btn.className='icon-btn'+(extraClass?' '+extraClass:'');btn.textContent=text;btn.title=label;btn.setAttribute('aria-label',label);btn.disabled=disabled;btn.addEventListener('click',onClick);return btn}
-function openTimelineForm(tl=null){editingTimelineId=tl?tl.id:null;$('timelineFormTitle').textContent=tl?'Edit timeline':'Add timeline';$('tlTitle').value=tl?tl.title:'';$('tlTime').value=tl?tl.time:'';$('tlTag').value=tl?tl.tag:'';$('saveTimelineBtn').textContent=tl?'Save changes':'Save timeline';$('timelineFormCard').classList.remove('hidden');$('tlTitle').focus()}
-function closeTimelineForm(){editingTimelineId=null;$('timelineFormCard').classList.add('hidden');$('tlTitle').value='';$('tlTime').value='';$('tlTag').value=''}
-function render(focusTimelineId=null){
-  const root=$('schedule');
-  root.innerHTML='';
-  if(!timelines.length){
-    const empty=document.createElement('section');
-    empty.className='empty-card';
-    empty.style.gridColumn='1 / -1';
-    const h=document.createElement('h3');
-    h.textContent='No timelines yet';
-    const p=document.createElement('p');
-    p.textContent='Create your first timeline — like Morning routine, Study block, or Evening reset — then add your own habits inside it.';
-    const btn=document.createElement('button');
-    btn.type='button';
-    btn.className='btn primary';
-    btn.textContent='+ Create your first timeline';
-    btn.addEventListener('click',()=>openTimelineForm());
-    empty.append(h,p,btn);
+const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+}) : null;
+
+const $ = id => document.getElementById(id);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6]; // 0=Sun ... 6=Sat
+const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0]; // Display Mon ... Sun
+const DAY_SHORT = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const DAY_NAME = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTH_NAME = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const HISTORY_DAYS = 180;
+
+function formatLocalDate(dt) {
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+}
+function localDate() { return formatLocalDate(new Date()); }
+function parseLocalDate(str) {
+  const parts = String(str || '').split('-').map(Number);
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date();
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+function addDays(str, n) {
+  const dt = parseLocalDate(str);
+  dt.setDate(dt.getDate() + n);
+  return formatLocalDate(dt);
+}
+function weekdayOf(str) { return parseLocalDate(str).getDay(); }
+function shortDateLabel(str) {
+  const dt = parseLocalDate(str);
+  return `${MONTH_NAME[dt.getMonth()]} ${dt.getDate()}`;
+}
+function prettyDateLabel(str) {
+  const dt = parseLocalDate(str);
+  return `${DAY_NAME[dt.getDay()]}, ${MONTH_NAME[dt.getMonth()]} ${dt.getDate()}`;
+}
+const newId = () => globalThis.crypto?.randomUUID
+  ? crypto.randomUUID()
+  : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+const redirectUrl = () => location.origin + location.pathname;
+
+let date = localDate();
+let data = {};
+let user = null;
+let channel = null;
+let saveTimer = null;
+let pendingSave = null;
+let toastTimer = null;
+let loadingRemote = false;
+let timelines = [];
+let customHabits = [];
+let waterTargetMl = 3000;
+let historyLogs = {};
+let dashboardRange = 7;
+let showOffdayHabits = false;
+let editingTimelineId = null;
+let editingHabitRef = null; // { kind: 'timeline', tlId, id } | { kind: 'custom', id }
+let lastSavedAt = null;
+let lastSettingsUpdatedAt = null;
+let activeUserId = '__init__';
+
+const cacheKey = (uid = user?.id || 'guest', d = date) => `kanth20:${uid}:${d}`;
+const settingsCacheKey = (uid = user?.id || 'guest') => `kanth20:${uid}:settings`;
+
+function toast(message) {
+  const el = $('toast');
+  el.textContent = message;
+  el.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2200);
+}
+function status(message, good = false) {
+  $('syncStatus').textContent = message;
+  $('syncStatus').style.color = good ? 'var(--success)' : 'var(--muted)';
+}
+
+/* Data Normalization */
+function normalizeDays(raw) {
+  if (!Array.isArray(raw)) return [...ALL_DAYS];
+  const valid = [...new Set(raw.filter(n => Number.isInteger(n) && n >= 0 && n <= 6))];
+  return valid.length ? valid : [...ALL_DAYS];
+}
+function normalizeWaterTarget(raw) {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return 3000;
+  return Math.min(10000, Math.max(500, Math.round(n / 250) * 250));
+}
+function normalizeTimelines(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(t => t && typeof t === 'object' && typeof t.title === 'string' && t.title.trim())
+    .map(t => ({
+      id: typeof t.id === 'string' && t.id ? t.id : newId(),
+      title: t.title.trim(),
+      time: typeof t.time === 'string' ? t.time.trim() : '',
+      tag: typeof t.tag === 'string' ? t.tag.trim() : '',
+      tasks: Array.isArray(t.tasks)
+        ? t.tasks
+            .filter(x => x && typeof x === 'object' && typeof x.label === 'string' && x.label.trim())
+            .map(x => ({
+              id: typeof x.id === 'string' && x.id ? x.id : newId(),
+              label: x.label.trim(),
+              detail: typeof x.detail === 'string' ? x.detail.trim() : '',
+              days: normalizeDays(x.days)
+            }))
+        : []
+    }));
+}
+function normalizeCustomHabits(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(h => h && typeof h === 'object' && typeof h.label === 'string' && h.label.trim())
+    .map(h => ({
+      id: typeof h.id === 'string' && h.id ? h.id : newId(),
+      label: h.label.trim(),
+      detail: typeof h.detail === 'string' ? h.detail.trim() : '',
+      days: normalizeDays(h.days)
+    }));
+}
+function formatDaysBadge(days) {
+  const norm = normalizeDays(days);
+  if (norm.length === 7) return '';
+  const sorted = [...norm].sort((a, b) => a - b).join(',');
+  if (sorted === '1,2,3,4,5') return 'Weekdays';
+  if (sorted === '0,6') return 'Weekends';
+  return DAY_ORDER.filter(d => norm.includes(d)).map(d => DAY_NAME[d]).join(' · ');
+}
+function isScheduledOn(item, dateStr) {
+  return normalizeDays(item?.days).includes(weekdayOf(dateStr));
+}
+function scheduledInfo(dateStr) {
+  const timelineKeys = [];
+  const customKeys = [];
+  let offdayCount = 0;
+  timelines.forEach(tl => {
+    tl.tasks.forEach(t => {
+      if (isScheduledOn(t, dateStr)) timelineKeys.push(`t_${t.id}`);
+      else offdayCount++;
+    });
+  });
+  customHabits.forEach(h => {
+    if (isScheduledOn(h, dateStr)) customKeys.push(`c${h.id}`);
+    else offdayCount++;
+  });
+  return { timelineKeys, customKeys, allKeys: [...timelineKeys, ...customKeys], offdayCount };
+}
+function metricsForDate(dateStr, logData = historyLogs[dateStr]) {
+  const info = scheduledInfo(dateStr);
+  const tasksMap = (logData && typeof logData === 'object' && logData.tasks) ? logData.tasks : {};
+  const done = info.allKeys.filter(k => !!tasksMap[k]).length;
+  const total = info.allKeys.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const water = Math.max(0, Number(logData?.water) || 0);
+  // Active day if at least one scheduled habit (or any logged task when no habits exist yet) is checked
+  const anyLogged = Object.values(tasksMap).some(Boolean);
+  const active = total ? done > 0 : anyLogged;
+  return { done, total, pct, water, active };
+}
+function computeStreaks() {
+  const today = localDate();
+  let current = 0;
+  let startedFrom = null;
+  if (metricsForDate(today).active) {
+    startedFrom = today;
+  } else if (metricsForDate(addDays(today, -1)).active) {
+    startedFrom = addDays(today, -1);
+  }
+  if (startedFrom) {
+    let cursor = startedFrom;
+    for (let i = 0; i < HISTORY_DAYS; i++) {
+      if (metricsForDate(cursor).active) {
+        current++;
+        cursor = addDays(cursor, -1);
+      } else {
+        break;
+      }
+    }
+  }
+  // Best streak over the loaded window
+  let best = 0;
+  let run = 0;
+  const start = addDays(today, -(HISTORY_DAYS - 1));
+  for (let i = 0; i < HISTORY_DAYS; i++) {
+    const d = addDays(start, i);
+    if (metricsForDate(d).active) {
+      run++;
+      if (run > best) best = run;
+    } else {
+      run = 0;
+    }
+  }
+  return { current, best, todayDone: metricsForDate(today).active };
+}
+
+function isDone(k) { return !!(data.tasks && data.tasks[k]); }
+function syncCurrentToHistory() {
+  historyLogs[date] = {
+    tasks: data.tasks && typeof data.tasks === 'object' ? { ...data.tasks } : {},
+    water: Number(data.water) || 0,
+    reflection: data.reflection || '',
+    priority: data.priority || '',
+    mood: data.mood || 'Good'
+  };
+}
+function localCache() {
+  try { localStorage.setItem(cacheKey(), JSON.stringify(data)); } catch {}
+  syncCurrentToHistory();
+}
+function loadCache() {
+  try { data = JSON.parse(localStorage.getItem(cacheKey()) || '{}'); } catch { data = {}; }
+  if (!data || typeof data !== 'object') data = {};
+  syncCurrentToHistory();
+  fillFields();
+  render();
+}
+function loadLocalHistory() {
+  const prefix = `kanth20:${user?.id || 'guest'}:`;
+  const next = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(prefix)) continue;
+      const suffix = k.slice(prefix.length);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(suffix)) continue;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(k) || '{}');
+        if (parsed && typeof parsed === 'object') next[suffix] = parsed;
+      } catch {}
+    }
+  } catch {}
+  historyLogs = next;
+}
+async function loadHistory() {
+  loadLocalHistory();
+  if (!user || !supabase) {
+    renderAnalytics();
+    return;
+  }
+  const cutoff = addDays(localDate(), -(HISTORY_DAYS - 1));
+  const { data: rows, error } = await supabase
+    .from('daily_logs')
+    .select('log_date, data')
+    .eq('user_id', user.id)
+    .gte('log_date', cutoff)
+    .order('log_date', { ascending: true });
+  if (!error && Array.isArray(rows)) {
+    rows.forEach(r => {
+      if (r && r.log_date && r.data && typeof r.data === 'object') {
+        historyLogs[r.log_date] = r.data;
+      }
+    });
+  }
+  if (data && typeof data === 'object' && Object.keys(data).length) {
+    syncCurrentToHistory();
+  }
+  renderAnalytics();
+}
+function saveSettingsCache() {
+  try { localStorage.setItem(settingsCacheKey(), JSON.stringify({ timelines, customHabits, waterTargetMl })); } catch {}
+}
+function loadSettingsCache() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(settingsCacheKey()) || '{}');
+    timelines = normalizeTimelines(parsed?.timelines);
+    customHabits = normalizeCustomHabits(parsed?.customHabits);
+    waterTargetMl = normalizeWaterTarget(parsed?.waterTargetMl);
+  } catch {
+    timelines = [];
+    customHabits = [];
+    waterTargetMl = 3000;
+  }
+}
+function fillFields() {
+  $('reflection').value = data.reflection || '';
+  $('priority').value = data.priority || '';
+  $('mood').value = data.mood || 'Good';
+}
+function showSignedIn() {
+  const signed = !!user;
+  $('authForm').classList.toggle('hidden', signed);
+  $('signedInPanel').classList.toggle('hidden', !signed);
+  $('accountState').textContent = signed ? 'Signed in' : 'Guest preview';
+  $('authTitle').textContent = signed ? 'Your private workspace' : 'Your progress, everywhere';
+  $('signedInEmail').textContent = user?.email || '';
+}
+const isToday = (d = date) => d === localDate();
+function toggle(key, done) {
+  if (!isToday()) {
+    toast('Past & future days are locked');
+    return;
+  }
+  if (!data.tasks || typeof data.tasks !== 'object') data.tasks = {};
+  if (done) data.tasks[key] = true;
+  else delete data.tasks[key];
+  queueSave();
+}
+function updateHeaderDate() {
+  const today = localDate();
+  const locked = date !== today;
+  const isPast = date < today;
+  $('datePicker').value = date;
+  $('todayBtn').classList.toggle('hidden', !locked);
+  $('welcome').textContent = !locked
+    ? `Today's progress · ${prettyDateLabel(date)}`
+    : `Progress for ${prettyDateLabel(date)}`;
+  const banner = $('lockBanner');
+  banner.classList.toggle('hidden', !locked);
+  banner.classList.toggle('future', locked && !isPast);
+  if (locked) {
+    $('lockBannerText').textContent = isPast
+      ? '🔒 Past day locked — view only. Finished days cannot be edited to keep streaks genuine.'
+      : '🗓️ Preview only — you can check off habits and log water when this day arrives.';
+  }
+  // Lock daily execution controls on non-today dates
+  ['waterMinus', 'waterPlus', 'resetBtn', 'reflection', 'priority', 'mood'].forEach(id => {
+    const el = $(id);
+    if (el) el.disabled = locked;
+  });
+}
+
+/* UI Builders */
+function makeIconBtn(text, label, onClick, extraClass = '', disabled = false) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'icon-btn' + (extraClass ? ' ' + extraClass : '');
+  btn.textContent = text;
+  btn.title = label;
+  btn.setAttribute('aria-label', label);
+  btn.disabled = disabled;
+  btn.addEventListener('click', onClick);
+  return btn;
+}
+function makeDayPicker(selectedDays, onChange) {
+  const wrap = document.createElement('div');
+  wrap.className = 'day-picker';
+  const lbl = document.createElement('span');
+  lbl.className = 'day-picker-label';
+  lbl.textContent = 'Repeat:';
+  wrap.append(lbl);
+  const current = new Set(normalizeDays(selectedDays));
+  const buttons = [];
+  DAY_ORDER.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'day-pill' + (current.has(d) ? ' on' : '');
+    b.textContent = DAY_SHORT[d];
+    b.title = DAY_NAME[d];
+    b.setAttribute('aria-label', DAY_NAME[d]);
+    b.setAttribute('aria-pressed', current.has(d) ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      if (current.has(d) && current.size === 1) return; // keep at least 1 day selected
+      if (current.has(d)) current.delete(d);
+      else current.add(d);
+      b.classList.toggle('on', current.has(d));
+      b.setAttribute('aria-pressed', current.has(d) ? 'true' : 'false');
+      onChange([...current]);
+    });
+    buttons.push({ d, b });
+    wrap.append(b);
+  });
+  const everyBtn = document.createElement('button');
+  everyBtn.type = 'button';
+  everyBtn.className = 'btn sm ghost';
+  everyBtn.textContent = 'Every day';
+  everyBtn.style.padding = '3px 7px';
+  everyBtn.style.fontSize = '.72rem';
+  everyBtn.addEventListener('click', () => {
+    ALL_DAYS.forEach(d => current.add(d));
+    buttons.forEach(({ b }) => { b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); });
+    onChange([...ALL_DAYS]);
+  });
+  wrap.append(everyBtn);
+  return wrap;
+}
+function makeTask(label, detail, days, key, extraNote = '') {
+  const locked = !isToday();
+  const row = document.createElement('label');
+  row.className = 'task' + (locked ? ' locked' : '');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = isDone(key);
+  cb.disabled = locked;
+  cb.addEventListener('change', () => {
+    if (!isToday()) {
+      cb.checked = isDone(key);
+      toast('Past & future days are locked');
+      return;
+    }
+    toggle(key, cb.checked);
+    updateTimelineBadgesOnly();
+  });
+  const text = document.createElement('div');
+  text.className = 'task-text';
+  const titleSpan = document.createElement('span');
+  titleSpan.className = 'task-label';
+  titleSpan.textContent = label;
+  text.append(titleSpan);
+  if (detail) {
+    const small = document.createElement('small');
+    small.textContent = detail;
+    text.append(small);
+  }
+  const badgeText = formatDaysBadge(days);
+  if (badgeText || extraNote) {
+    const badge = document.createElement('span');
+    badge.className = 'pill days';
+    badge.textContent = [badgeText, extraNote].filter(Boolean).join(' · ');
+    text.append(badge);
+  }
+  row.append(cb, text);
+  return row;
+}
+function makeInlineHabitEditor(habit, onSave, onCancel) {
+  const box = document.createElement('div');
+  box.className = 'habit-edit-box';
+  const fields = document.createElement('div');
+  fields.className = 'habit-edit-fields';
+  const labelInput = document.createElement('input');
+  labelInput.className = 'field';
+  labelInput.maxLength = 90;
+  labelInput.value = habit.label;
+  labelInput.placeholder = 'Habit name';
+  const detailInput = document.createElement('input');
+  detailInput.className = 'field';
+  detailInput.maxLength = 140;
+  detailInput.value = habit.detail || '';
+  detailInput.placeholder = 'Note (optional)';
+  fields.append(labelInput, detailInput);
+  let draftDays = normalizeDays(habit.days);
+  const picker = makeDayPicker(draftDays, next => { draftDays = next; });
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  const saveBtn = document.createElement('button');
+  saveBtn.type = 'button';
+  saveBtn.className = 'btn sm primary';
+  saveBtn.textContent = 'Save';
+  const cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button';
+  cancelBtn.className = 'btn sm';
+  cancelBtn.textContent = 'Cancel';
+  const submit = () => onSave(labelInput.value, detailInput.value, draftDays);
+  saveBtn.addEventListener('click', submit);
+  cancelBtn.addEventListener('click', onCancel);
+  [labelInput, detailInput].forEach(el => el.addEventListener('keydown', e => {
+    if (e.key === 'Enter') submit();
+    if (e.key === 'Escape') onCancel();
+  }));
+  actions.append(saveBtn, cancelBtn);
+  box.append(fields, picker, actions);
+  queueMicrotask(() => labelInput.focus());
+  return box;
+}
+function updateTimelineBadgesOnly() {
+  timelines.forEach(tl => {
+    const pill = document.querySelector(`[data-tl-progress="${tl.id}"]`);
+    if (!pill) return;
+    const due = tl.tasks.filter(t => isScheduledOn(t, date));
+    const done = due.filter(t => isDone(`t_${t.id}`)).length;
+    pill.textContent = `${done}/${due.length}`;
+  });
+  renderBreakdown();
+}
+
+function openTimelineForm(tl = null) {
+  editingTimelineId = tl ? tl.id : null;
+  $('timelineFormTitle').textContent = tl ? 'Edit timeline' : 'Add timeline';
+  $('tlTitle').value = tl ? tl.title : '';
+  $('tlTime').value = tl ? tl.time : '';
+  $('tlTag').value = tl ? tl.tag : '';
+  $('saveTimelineBtn').textContent = tl ? 'Save changes' : 'Save timeline';
+  $('timelineFormCard').classList.remove('hidden');
+  $('tlTitle').focus();
+}
+function closeTimelineForm() {
+  editingTimelineId = null;
+  $('timelineFormCard').classList.add('hidden');
+  $('tlTitle').value = '';
+  $('tlTime').value = '';
+  $('tlTag').value = '';
+}
+
+function render(focusTimelineId = null) {
+  updateHeaderDate();
+  const root = $('schedule');
+  root.innerHTML = '';
+
+  const info = scheduledInfo(date);
+  const offBtn = $('toggleOffdayBtn');
+  if (info.offdayCount > 0) {
+    offBtn.classList.remove('hidden');
+    offBtn.classList.toggle('active-toggle', showOffdayHabits);
+    offBtn.textContent = showOffdayHabits
+      ? `Hide off-day habits (${info.offdayCount})`
+      : `Show off-day habits (${info.offdayCount})`;
+  } else {
+    offBtn.classList.add('hidden');
+    showOffdayHabits = false;
+  }
+
+  if (!timelines.length) {
+    const empty = document.createElement('section');
+    empty.className = 'empty-card';
+    empty.style.gridColumn = '1 / -1';
+    const h = document.createElement('h3');
+    h.textContent = 'No timelines yet';
+    const p = document.createElement('p');
+    p.textContent = 'Create your first timeline — like Morning routine, Study block, or Evening reset — then add your own habits inside it.';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn primary';
+    btn.textContent = '+ Create your first timeline';
+    btn.addEventListener('click', () => openTimelineForm());
+    empty.append(h, p, btn);
     root.append(empty);
-  }else{
-    timelines.forEach((tl,idx)=>{
-      const card=document.createElement('section');
-      card.className='card';
-      const head=document.createElement('div');
-      head.className='cardhead';
-      const left=document.createElement('div');
-      const h=document.createElement('h3');
-      h.textContent=tl.title;
+  } else {
+    timelines.forEach((tl, idx) => {
+      const card = document.createElement('section');
+      card.className = 'card';
+      const head = document.createElement('div');
+      head.className = 'cardhead';
+      const left = document.createElement('div');
+      const h = document.createElement('h3');
+      h.textContent = tl.title;
       left.append(h);
-      if(tl.time){const t=document.createElement('div');t.className='time';t.textContent=tl.time;left.append(t)}
-      const right=document.createElement('div');
-      right.className='cardhead-right';
-      if(tl.tag){const pill=document.createElement('span');pill.className='pill';pill.textContent=tl.tag;right.append(pill)}
-      const actions=document.createElement('div');
-      actions.className='card-actions';
+      if (tl.time) {
+        const t = document.createElement('div');
+        t.className = 'time';
+        t.textContent = tl.time;
+        left.append(t);
+      }
+      const right = document.createElement('div');
+      right.className = 'cardhead-right';
+      const dueTasks = tl.tasks.filter(t => isScheduledOn(t, date));
+      const doneDue = dueTasks.filter(t => isDone(`t_${t.id}`)).length;
+      if (tl.tasks.length) {
+        const progPill = document.createElement('span');
+        progPill.className = 'pill prog';
+        progPill.dataset.tlProgress = tl.id;
+        progPill.textContent = `${doneDue}/${dueTasks.length}`;
+        right.append(progPill);
+      }
+      if (tl.tag) {
+        const pill = document.createElement('span');
+        pill.className = 'pill';
+        pill.textContent = tl.tag;
+        right.append(pill);
+      }
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
       actions.append(
-        makeIconBtn('↑','Move timeline up',()=>moveTimeline(tl.id,-1),'',idx===0),
-        makeIconBtn('↓','Move timeline down',()=>moveTimeline(tl.id,1),'',idx===timelines.length-1),
-        makeIconBtn('✎','Edit timeline',()=>openTimelineForm(tl)),
-        makeIconBtn('×','Delete timeline',()=>deleteTimeline(tl.id),'danger')
+        makeIconBtn('↑', 'Move timeline up', () => moveTimeline(tl.id, -1), '', idx === 0),
+        makeIconBtn('↓', 'Move timeline down', () => moveTimeline(tl.id, 1), '', idx === timelines.length - 1),
+        makeIconBtn('✎', 'Edit timeline', () => openTimelineForm(tl)),
+        makeIconBtn('×', 'Delete timeline', () => deleteTimeline(tl.id), 'danger')
       );
       right.append(actions);
-      head.append(left,right);
+      head.append(left, right);
       card.append(head);
-      const list=document.createElement('div');
-      list.className='timeline-tasks';
-      if(!tl.tasks.length){
-        const p=document.createElement('p');
-        p.className='habit-empty';
-        p.textContent='No habits in this timeline yet. Add your first habit below.';
+
+      const list = document.createElement('div');
+      list.className = 'timeline-tasks';
+      const visibleTasks = tl.tasks.filter(t => showOffdayHabits || isScheduledOn(t, date));
+      const hiddenCount = tl.tasks.length - dueTasks.length;
+
+      if (!tl.tasks.length) {
+        const p = document.createElement('p');
+        p.className = 'habit-empty';
+        p.textContent = 'No habits in this timeline yet. Add your first habit below.';
         list.append(p);
-      }else{
-        tl.tasks.forEach(task=>{
-          const wrap=document.createElement('div');
-          wrap.className='taskrow';
-          wrap.append(makeTask(task.label,task.detail,`t_${task.id}`));
-          const del=makeIconBtn('×','Remove habit',()=>removeTimelineHabit(tl.id,task.id),'danger');
-          del.style.marginTop='6px';
-          wrap.append(del);
-          list.append(wrap);
+      } else if (!visibleTasks.length) {
+        const p = document.createElement('p');
+        p.className = 'offday-note';
+        p.textContent = `No habits scheduled for ${DAY_NAME[weekdayOf(date)]} (${hiddenCount} off-day).`;
+        list.append(p);
+      } else {
+        visibleTasks.forEach(task => {
+          const isEditing = editingHabitRef && editingHabitRef.kind === 'timeline' && editingHabitRef.tlId === tl.id && editingHabitRef.id === task.id;
+          if (isEditing) {
+            list.append(makeInlineHabitEditor(
+              task,
+              (label, detail, days) => updateTimelineHabit(tl.id, task.id, label, detail, days),
+              () => { editingHabitRef = null; render(); }
+            ));
+          } else {
+            const scheduledToday = isScheduledOn(task, date);
+            const wrap = document.createElement('div');
+            wrap.className = 'taskrow';
+            if (!scheduledToday) wrap.style.opacity = '.68';
+            wrap.append(makeTask(task.label, task.detail, task.days, `t_${task.id}`, scheduledToday ? '' : 'Off-day'));
+            const btns = document.createElement('div');
+            btns.className = 'taskrow-btns';
+            btns.append(
+              makeIconBtn('✎', 'Edit habit', () => { editingHabitRef = { kind: 'timeline', tlId: tl.id, id: task.id }; render(); }),
+              makeIconBtn('×', 'Remove habit', () => removeTimelineHabit(tl.id, task.id), 'danger')
+            );
+            wrap.append(btns);
+            list.append(wrap);
+          }
         });
+        if (!showOffdayHabits && hiddenCount > 0) {
+          const p = document.createElement('p');
+          p.className = 'offday-note';
+          p.textContent = `${hiddenCount} habit${hiddenCount === 1 ? '' : 's'} not scheduled for ${DAY_NAME[weekdayOf(date)]}.`;
+          list.append(p);
+        }
       }
       card.append(list);
-      const addRow=document.createElement('div');
-      addRow.className='timeline-habit-add';
-      const labelInput=document.createElement('input');
-      labelInput.className='field';
-      labelInput.maxLength=90;
-      labelInput.placeholder='Add a habit…';
-      labelInput.setAttribute('aria-label',`New habit for ${tl.title}`);
-      labelInput.dataset.habitInput=tl.id;
-      const detailInput=document.createElement('input');
-      detailInput.className='field';
-      detailInput.maxLength=140;
-      detailInput.placeholder='Note (optional)';
-      detailInput.setAttribute('aria-label',`Optional note for habit in ${tl.title}`);
-      const addBtn=document.createElement('button');
-      addBtn.type='button';
-      addBtn.className='btn primary';
-      addBtn.textContent='+ Add';
-      const submit=()=>addTimelineHabit(tl.id,labelInput.value,detailInput.value);
-      addBtn.addEventListener('click',submit);
-      labelInput.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
-      detailInput.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
-      addRow.append(labelInput,detailInput,addBtn);
+
+      const addRow = document.createElement('div');
+      addRow.className = 'timeline-habit-add';
+      const labelInput = document.createElement('input');
+      labelInput.className = 'field';
+      labelInput.maxLength = 90;
+      labelInput.placeholder = 'Add a habit…';
+      labelInput.setAttribute('aria-label', `New habit for ${tl.title}`);
+      labelInput.dataset.habitInput = tl.id;
+      const detailInput = document.createElement('input');
+      detailInput.className = 'field';
+      detailInput.maxLength = 140;
+      detailInput.placeholder = 'Note (optional)';
+      detailInput.setAttribute('aria-label', `Optional note for habit in ${tl.title}`);
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn primary';
+      addBtn.textContent = '+ Add';
+      const submit = () => addTimelineHabit(tl.id, labelInput.value, detailInput.value);
+      addBtn.addEventListener('click', submit);
+      labelInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      detailInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      addRow.append(labelInput, detailInput, addBtn);
       card.append(addRow);
       root.append(card);
     });
   }
+
   renderCustom();
   renderStats();
   updateWater();
-  if(focusTimelineId){
-    const target=root.querySelector(`[data-habit-input="${focusTimelineId}"]`);
-    if(target)target.focus();
+  renderAnalytics();
+  if (focusTimelineId) {
+    const target = root.querySelector(`[data-habit-input="${focusTimelineId}"]`);
+    if (target) target.focus();
   }
 }
-function renderCustom(){$('customHabits').innerHTML='';if(!customHabits.length){const p=document.createElement('p');p.className='inline-note';p.textContent='No additional habits yet. Add untimed habits here or create timelines above.';$('customHabits').append(p);return}customHabits.forEach(h=>{const wrap=document.createElement('div');wrap.className='taskrow';wrap.append(makeTask(h.label,'Personal habit',`c${h.id}`));const del=document.createElement('button');del.className='custom-remove';del.type='button';del.title='Remove habit';del.setAttribute('aria-label','Remove habit');del.textContent='×';del.addEventListener('click',()=>removeHabit(h.id));wrap.append(del);$('customHabits').append(wrap)})}
-function renderStats(){const keys=allTaskKeys(),total=keys.length,count=keys.filter(isDone).length,pct=total?Math.round(count/total*100):0;$('percent').textContent=pct+'%';$('progressBar').style.width=pct+'%';$('countText').textContent=`${count} of ${total} tasks completed`;$('doneStat').textContent=count;$('leftStat').textContent=Math.max(0,total-count);$('dayLabel').textContent=!total?'Add a timeline below to start tracking.':pct===100?'Everything checked off. Great work!':'A little progress counts.';$('streakStat').textContent=count?'Active':'—'}
-function updateWater(){$('waterAmount').textContent=((data.water||0)/1000).toFixed(2)+' L';$('waterBar').style.width=Math.min(100,(data.water||0)/3000*100)+'%';$('waterStat').textContent=((data.water||0)/1000).toFixed(2)+' / 3 L'}
-function queueSave(){if(loadingRemote)return;data.reflection=$('reflection').value;data.priority=$('priority').value;data.mood=$('mood').value;localCache();renderStats();clearTimeout(saveTimer);if(user){const snap={userId:user.id,logDate:date,payloadData:JSON.parse(JSON.stringify(data))};pendingSave=snap;status('Saving changes…');saveTimer=setTimeout(()=>flushSave(),500)}else status('Saved on this device only · sign in for cloud sync')}
-async function flushSave(){clearTimeout(saveTimer);saveTimer=null;const snap=pendingSave;pendingSave=null;if(!snap||!supabase)return;await saveCloud(snap.userId,snap.logDate,snap.payloadData)}
-async function saveCloud(targetUserId=user?.id,targetDate=date,targetData=data){if(!targetUserId||!supabase)return;const updatedAt=new Date().toISOString();lastSavedAt=updatedAt;const payload={user_id:targetUserId,log_date:targetDate,data:targetData,updated_at:updatedAt};const {error}=await supabase.from('daily_logs').upsert(payload,{onConflict:'user_id,log_date'});if(error)status('Cloud save failed: '+error.message);else status('All changes synced ✓',true)}
-async function load(){loadingRemote=true;$('datePicker').value=date;if(user&&supabase){status('Loading your private cloud data…');const {data:row,error}=await supabase.from('daily_logs').select('data').eq('user_id',user.id).eq('log_date',date).maybeSingle();if(error){status('Cloud read failed: '+error.message);loadCache()}else{data=row?.data||{};localCache();fillFields();render();status('Synced · '+user.email,true)}}else{loadCache();status(configured?'Guest preview · changes stay on this device':'Add Supabase keys to enable accounts and cloud sync')}loadingRemote=false}
-async function loadSettings(){if(user&&supabase){const {data:row,error}=await supabase.from('user_settings').select('settings').eq('user_id',user.id).maybeSingle();if(error){status('Could not load account settings: '+error.message);loadSettingsCache();return}timelines=normalizeTimelines(row?.settings?.timelines);customHabits=normalizeCustomHabits(row?.settings?.customHabits);saveSettingsCache()}else{loadSettingsCache()}}
-async function saveSettings(successText='Your timelines and habits are synced ✓'){saveSettingsCache();if(!user||!supabase){status('Saved on this device only · sign in for cloud sync');return}const updatedAt=new Date().toISOString();lastSettingsUpdatedAt=updatedAt;const {error}=await supabase.from('user_settings').upsert({user_id:user.id,settings:{timelines,customHabits},updated_at:updatedAt},{onConflict:'user_id'});if(error)status('Could not save settings: '+error.message);else status(successText,true)}
-async function saveTimeline(){const title=$('tlTitle').value.trim(),time=$('tlTime').value.trim(),tag=$('tlTag').value.trim();if(!title){status('Enter a timeline title first.');$('tlTitle').focus();return}if(editingTimelineId){const tl=timelines.find(x=>x.id===editingTimelineId);if(tl){tl.title=title;tl.time=time;tl.tag=tag}closeTimelineForm();render();toast('Timeline updated');await saveSettings('Timeline updated ✓')}else{if(timelines.length>=30){status('You can add up to 30 timelines.');return}const id=newId();timelines.push({id,title,time,tag,tasks:[]});closeTimelineForm();render(id);toast('Timeline added');await saveSettings('Timeline saved ✓')}}
-async function deleteTimeline(id){const tl=timelines.find(x=>x.id===id);if(!tl)return;const msg=tl.tasks.length?`Delete "${tl.title}" and its ${tl.tasks.length} habit${tl.tasks.length===1?'':'s'}?`:`Delete "${tl.title}"?`;if(!confirm(msg))return;timelines=timelines.filter(x=>x.id!==id);if(editingTimelineId===id)closeTimelineForm();render();toast('Timeline deleted');await saveSettings('Timeline deleted ✓')}
-async function moveTimeline(id,dir){const idx=timelines.findIndex(x=>x.id===id),next=idx+dir;if(idx<0||next<0||next>=timelines.length)return;[timelines[idx],timelines[next]]=[timelines[next],timelines[idx]];render();await saveSettings('Timeline order saved ✓')}
-async function addTimelineHabit(tlId,rawLabel,rawDetail){const label=rawLabel.trim(),detail=rawDetail.trim();if(!label)return;const tl=timelines.find(x=>x.id===tlId);if(!tl)return;if(tl.tasks.length>=50){status('You can add up to 50 habits per timeline.');return}tl.tasks.push({id:newId(),label,detail});render(tlId);toast('Habit added');await saveSettings('Habit saved ✓')}
-async function removeTimelineHabit(tlId,taskId){const tl=timelines.find(x=>x.id===tlId);if(!tl)return;if(!confirm('Remove this habit from the timeline?'))return;tl.tasks=tl.tasks.filter(x=>x.id!==taskId);render();toast('Habit removed');await saveSettings('Habit removed ✓')}
-async function addHabit(){const label=$('newHabit').value.trim();if(!label)return;if(customHabits.length>=30){status('You can add up to 30 additional habits.');return}customHabits.push({id:newId(),label});$('newHabit').value='';renderCustom();renderStats();toast('Habit added');await saveSettings('Your custom habits are synced ✓')}
-async function removeHabit(id){if(!confirm('Remove this habit?'))return;customHabits=customHabits.filter(h=>h.id!==id);renderCustom();renderStats();toast('Habit removed');await saveSettings('Habit removed ✓')}
-async function subscribe(){if(!user||!supabase)return;if(channel)await supabase.removeChannel(channel);channel=supabase.channel('kanth-private-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'daily_logs',filter:`user_id=eq.${user.id}`},payload=>{if(payload.new?.log_date!==date)return;if(pendingSave||saveTimer)return;if(payload.new?.updated_at&&lastSavedAt&&Date.parse(payload.new.updated_at)===Date.parse(lastSavedAt))return;data=payload.new.data||{};localCache();fillFields();render();status('Updated from another device ✓',true)}).on('postgres_changes',{event:'*',schema:'public',table:'user_settings',filter:`user_id=eq.${user.id}`},payload=>{if(payload.new?.user_id!==user.id)return;if(payload.new?.updated_at&&lastSettingsUpdatedAt&&Date.parse(payload.new.updated_at)===Date.parse(lastSettingsUpdatedAt))return;timelines=normalizeTimelines(payload.new.settings?.timelines);customHabits=normalizeCustomHabits(payload.new.settings?.customHabits);saveSettingsCache();render();status('Updated from another device ✓',true)}).subscribe()}
-async function activateSession(session){const nextUserId=session?.user?.id||null;if(nextUserId===activeUserId)return;clearTimeout(saveTimer);saveTimer=null;pendingSave=null;lastSavedAt=null;lastSettingsUpdatedAt=null;activeUserId=nextUserId;user=session?.user||null;showSignedIn();closeTimelineForm();if(channel&&supabase){await supabase.removeChannel(channel);channel=null}await loadSettings();await load();if(user)await subscribe()}
-$('openTimelineFormBtn').onclick=()=>openTimelineForm();
-$('saveTimelineBtn').onclick=saveTimeline;
-$('cancelTimelineBtn').onclick=closeTimelineForm;
-$('cancelTimelineX').onclick=closeTimelineForm;
-['tlTitle','tlTime','tlTag'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')saveTimeline();if(e.key==='Escape')closeTimelineForm()}));
-$('datePicker').addEventListener('change',async e=>{const nextDate=e.target.value||localDate();if(nextDate===date)return;if(user&&pendingSave)await flushSave();date=nextDate;await load()});
-$('waterPlus').onclick=()=>{data.water=(data.water||0)+250;queueSave();updateWater()};$('waterMinus').onclick=()=>{data.water=Math.max(0,(data.water||0)-250);queueSave();updateWater()};
-['reflection','priority','mood'].forEach(id=>$(id).addEventListener('input',queueSave));
-$('resetBtn').onclick=()=>{if(confirm('Reset all checkboxes and water for this date? Your timelines, habits, reflection and priority will remain.')){data.tasks={};data.water=0;queueSave();render();updateWater()}};
-$('exportBtn').onclick=()=>{const keys=allTaskKeys(),done=keys.filter(isDone).length;const lines=[`KANTH 2.0 — ${date}`,`Progress: ${done}/${keys.length}`,`Water: ${((data.water||0)/1000).toFixed(2)} L`];if(timelines.length){timelines.forEach(tl=>{const heading=tl.time?`${tl.title} (${tl.time})`:tl.title;lines.push('',heading);if(!tl.tasks.length)lines.push('(No habits yet)');tl.tasks.forEach(t=>lines.push((isDone(`t_${t.id}`)?'[x] ':'[ ] ')+t.label+(t.detail?` — ${t.detail}`:'')))})}else{lines.push('','(No timelines yet)')}if(customHabits.length){lines.push('','Additional habits');customHabits.forEach(h=>lines.push((isDone(`c${h.id}`)?'[x] ':'[ ] ')+h.label))}lines.push('','Reflection: '+(data.reflection||''),'Tomorrow: '+(data.priority||''),'Mood: '+(data.mood||'Good'));const blob=new Blob([lines.join('\n')],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kanth-2-0-${date}.txt`;a.click();URL.revokeObjectURL(a.href)};
-$('addHabitBtn').onclick=addHabit;$('newHabit').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit()});
-$('signInBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}const email=$('email').value.trim(),password=$('password').value;if(!email||!password){status('Enter your email and password.');return}status('Signing in…');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)status(error.message)};
-$('signUpBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){status('Enter an email and a password of at least 6 characters.');return}status('Creating your free account…');const {data:res,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:redirectUrl()}});if(error)status(error.message);else if(!res.session)status('Account created. Check your email to confirm, then sign in.');else status('Account created. Loading your workspace…',true)};
-$('googleBtn').onclick=async()=>{if(!supabase){status('Supabase is not configured yet. Follow README setup.');return}status('Redirecting to Google…');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirectUrl()}});if(error)status(error.message)};
-$('signOutBtn').onclick=async()=>{if(user&&pendingSave)await flushSave();if(supabase)await supabase.auth.signOut()};$('syncNowBtn').onclick=async()=>{if(pendingSave)await flushSave();else await saveCloud();if(user)await saveSettings('All changes synced ✓')};
-$('themeBtn').onclick=()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;localStorage.setItem('kanth-theme',next);$('themeBtn').textContent=next==='light'?'🌙 Dark mode':'☀️ Light mode'};
-const savedTheme=localStorage.getItem('kanth-theme')||'dark';document.documentElement.dataset.theme=savedTheme;$('themeBtn').textContent=savedTheme==='light'?'🌙 Dark mode':'☀️ Light mode';
-$('datePicker').value=date;showSignedIn();render();
-if(supabase){supabase.auth.onAuthStateChange((_event,session)=>{queueMicrotask(()=>activateSession(session))});const {data:{session}}=await supabase.auth.getSession();await activateSession(session)}else{loadSettingsCache();loadCache();status('Supabase setup required for public accounts and cloud sync')}
+
+function renderCustom() {
+  const root = $('customHabits');
+  root.innerHTML = '';
+  const visible = customHabits.filter(h => showOffdayHabits || isScheduledOn(h, date));
+  const hiddenCount = customHabits.length - customHabits.filter(h => isScheduledOn(h, date)).length;
+  if (!customHabits.length) {
+    const p = document.createElement('p');
+    p.className = 'inline-note';
+    p.textContent = 'No additional habits yet. Add untimed habits here or create timelines above.';
+    root.append(p);
+    return;
+  }
+  if (!visible.length) {
+    const p = document.createElement('p');
+    p.className = 'offday-note';
+    p.textContent = `No additional habits scheduled for ${DAY_NAME[weekdayOf(date)]} (${hiddenCount} off-day).`;
+    root.append(p);
+    return;
+  }
+  visible.forEach(h => {
+    const isEditing = editingHabitRef && editingHabitRef.kind === 'custom' && editingHabitRef.id === h.id;
+    if (isEditing) {
+      root.append(makeInlineHabitEditor(
+        h,
+        (label, detail, days) => updateCustomHabit(h.id, label, detail, days),
+        () => { editingHabitRef = null; renderCustom(); }
+      ));
+    } else {
+      const scheduledToday = isScheduledOn(h, date);
+      const wrap = document.createElement('div');
+      wrap.className = 'taskrow';
+      if (!scheduledToday) wrap.style.opacity = '.68';
+      wrap.append(makeTask(h.label, h.detail || '', h.days, `c${h.id}`, scheduledToday ? '' : 'Off-day'));
+      const btns = document.createElement('div');
+      btns.className = 'taskrow-btns';
+      btns.append(
+        makeIconBtn('✎', 'Edit habit', () => { editingHabitRef = { kind: 'custom', id: h.id }; renderCustom(); }),
+        makeIconBtn('×', 'Remove habit', () => removeHabit(h.id), 'danger')
+      );
+      wrap.append(btns);
+      root.append(wrap);
+    }
+  });
+}
+
+function renderStats() {
+  const m = metricsForDate(date, data);
+  $('percent').textContent = `${m.pct}%`;
+  $('progressBar').style.width = `${m.pct}%`;
+  $('countText').textContent = `${m.done} of ${m.total} scheduled habits completed`;
+  $('doneStat').textContent = m.done;
+  $('leftStat').textContent = Math.max(0, m.total - m.done);
+  $('dayLabel').textContent = !m.total
+    ? (timelines.length || customHabits.length ? 'Rest day — nothing scheduled for this date.' : 'Add a timeline below to start tracking.')
+    : (m.pct === 100 ? 'Everything checked off. Great work!' : 'A little progress counts.');
+  const { current } = computeStreaks();
+  $('streakStat').textContent = `${current} day${current === 1 ? '' : 's'}`;
+}
+
+function updateWater() {
+  const ml = Math.max(0, Number(data.water) || 0);
+  const targetL = waterTargetMl / 1000;
+  const pct = Math.min(100, Math.round((ml / waterTargetMl) * 100));
+  $('waterAmount').textContent = `${(ml / 1000).toFixed(2)} L`;
+  $('waterTargetLabel').textContent = `Daily target: ${targetL.toFixed(2)} litres`;
+  $('waterPctPill').textContent = `${pct}%`;
+  $('waterBar').style.width = `${pct}%`;
+  $('waterStat').textContent = `${(ml / 1000).toFixed(2)} / ${targetL % 1 === 0 ? targetL.toFixed(0) : targetL.toFixed(2)} L`;
+  $('waterChartTargetPill').textContent = `Target: ${targetL % 1 === 0 ? targetL.toFixed(1) : targetL.toFixed(2)} L`;
+}
+
+/* Weekly Strip + Dashboard + SVG Charts */
+function renderWeekStrip() {
+  const today = localDate();
+  const dt = parseLocalDate(today);
+  const offsetToMon = (dt.getDay() + 6) % 7;
+  const mon = addDays(today, -offsetToMon);
+  const sun = addDays(mon, 6);
+  $('weekLabel').textContent = `This week · ${shortDateLabel(mon)} – ${shortDateLabel(sun)}`;
+  const strip = $('weekStrip');
+  strip.innerHTML = '';
+  for (let i = 0; i < 7; i++) {
+    const dStr = addDays(mon, i);
+    const dObj = parseLocalDate(dStr);
+    const m = metricsForDate(dStr);
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'day-chip';
+    if (dStr === today) chip.classList.add('today');
+    if (dStr === date) chip.classList.add('selected');
+    if (dStr > today) chip.classList.add('future');
+    if (m.total && m.done === m.total) chip.classList.add('done');
+    else if (m.active) chip.classList.add('partial');
+    const dow = document.createElement('span');
+    dow.className = 'dow';
+    dow.textContent = DAY_SHORT[dObj.getDay()];
+    const dom = document.createElement('span');
+    dom.className = 'dom';
+    dom.textContent = dObj.getDate();
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.textContent = (m.total && m.done === m.total) ? '✓' : (m.active ? `${m.done}` : '');
+    chip.title = `${prettyDateLabel(dStr)}: ${m.done}/${m.total} (${m.pct}%)`;
+    chip.append(dow, dom, dot);
+    chip.addEventListener('click', () => jumpToDate(dStr));
+    strip.append(chip);
+  }
+}
+
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS(SVG_NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+  return el;
+}
+
+function renderBarChart(container, noteEl, points, { maxVal, targetVal = null, unit = '%', colorVar = 'var(--accent)', altColorVar = 'var(--success)', isWater = false }) {
+  container.innerHTML = '';
+  const W = 500;
+  const H = 170;
+  const padL = 34;
+  const padR = 8;
+  const padT = 12;
+  const padB = 26;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img' });
+
+  // Horizontal gridlines (0, 50%, 100%)
+  [0, 0.5, 1].forEach(frac => {
+    const y = padT + chartH * (1 - frac);
+    svg.append(svgEl('line', {
+      x1: padL, y1: y, x2: W - padR, y2: y,
+      stroke: 'var(--line)', 'stroke-width': frac === 0 ? 1.2 : 1,
+      'stroke-dasharray': frac === 0 ? '' : '3 4'
+    }));
+    const lblVal = isWater ? `${(maxVal * frac / 1000).toFixed(1)}L` : `${Math.round(maxVal * frac)}%`;
+    const t = svgEl('text', {
+      x: padL - 6, y: y + 4, 'text-anchor': 'end',
+      fill: 'var(--muted)', 'font-size': 10, 'font-weight': 600
+    });
+    t.textContent = lblVal;
+    svg.append(t);
+  });
+
+  // Target dashed line for hydration
+  if (targetVal !== null && maxVal > 0) {
+    const ty = padT + chartH * (1 - Math.min(1, targetVal / maxVal));
+    svg.append(svgEl('line', {
+      x1: padL, y1: ty, x2: W - padR, y2: ty,
+      stroke: 'var(--accent2)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+    }));
+  }
+
+  const n = points.length;
+  const slot = chartW / n;
+  const barW = Math.max(4, Math.min(28, slot * 0.64));
+  const labelEvery = n > 14 ? 5 : 1;
+
+  points.forEach((pt, i) => {
+    const x = padL + i * slot + (slot - barW) / 2;
+    const clamped = Math.max(0, Math.min(maxVal, pt.value));
+    const h = maxVal ? (clamped / maxVal) * chartH : 0;
+    const y = padT + chartH - h;
+
+    // Subtle track
+    svg.append(svgEl('rect', {
+      x, y: padT, width: barW, height: chartH,
+      rx: Math.min(6, barW / 2), fill: 'var(--panel2)', opacity: 0.7
+    }));
+
+    const fillColor = pt.hitGoal ? altColorVar : colorVar;
+    if (h > 0) {
+      svg.append(svgEl('rect', {
+        x, y, width: barW, height: Math.max(3, h),
+        rx: Math.min(6, barW / 2), fill: fillColor,
+        opacity: pt.isToday ? 1 : 0.88
+      }));
+    }
+
+    // Interactive invisible hit zone
+    const hit = svgEl('rect', {
+      x: padL + i * slot, y: padT, width: slot, height: chartH + padB,
+      fill: 'transparent', style: 'cursor:pointer'
+    });
+    const tipText = pt.tip;
+    hit.addEventListener('mouseenter', () => { noteEl.textContent = tipText; });
+    hit.addEventListener('click', () => {
+      noteEl.textContent = tipText;
+      jumpToDate(pt.dateStr);
+    });
+    svg.append(hit);
+
+    if (i % labelEvery === 0 || i === n - 1) {
+      const tx = padL + i * slot + slot / 2;
+      const lbl = svgEl('text', {
+        x: tx, y: H - 6, 'text-anchor': 'middle',
+        fill: pt.isToday ? 'var(--text)' : 'var(--muted)',
+        'font-size': 10, 'font-weight': pt.isToday ? 800 : 600
+      });
+      lbl.textContent = pt.label;
+      svg.append(lbl);
+    }
+  });
+
+  container.append(svg);
+}
+
+function renderBreakdown() {
+  const card = $('tlBreakdownCard');
+  const list = $('tlBreakList');
+  if (!timelines.length) {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+  list.innerHTML = '';
+  let scheduledTotal = 0;
+  let scheduledDone = 0;
+  timelines.forEach(tl => {
+    const due = tl.tasks.filter(t => isScheduledOn(t, date));
+    const done = due.filter(t => isDone(`t_${t.id}`)).length;
+    scheduledTotal += due.length;
+    scheduledDone += done;
+    const pct = due.length ? Math.round((done / due.length) * 100) : 0;
+    const item = document.createElement('div');
+    item.className = 'tl-break-item';
+    const row = document.createElement('div');
+    row.className = 'tl-break-row';
+    const name = document.createElement('strong');
+    name.textContent = tl.title;
+    const val = document.createElement('span');
+    val.className = 'muted';
+    val.textContent = due.length ? `${done}/${due.length} (${pct}%)` : 'No habits today';
+    row.append(name, val);
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const fill = document.createElement('span');
+    fill.style.width = `${pct}%`;
+    if (pct === 100 && due.length) fill.style.background = 'var(--success)';
+    bar.append(fill);
+    item.append(row, bar);
+    list.append(item);
+  });
+  $('tlBreakSub').textContent = scheduledTotal
+    ? `${scheduledDone}/${scheduledTotal} scheduled across ${timelines.length} timeline${timelines.length === 1 ? '' : 's'}`
+    : `${timelines.length} timeline${timelines.length === 1 ? '' : 's'}`;
+}
+
+function renderAnalytics() {
+  renderWeekStrip();
+  const today = localDate();
+  const streaks = computeStreaks();
+  $('kpiCurrentStreak').textContent = `🔥 ${streaks.current}`;
+  $('kpiCurrentStreakSub').textContent = streaks.todayDone
+    ? 'Great job — streak extended today!'
+    : (streaks.current > 0 ? 'Check off 1 habit to keep it alive' : 'Complete a habit to start');
+  $('kpiBestStreak').textContent = `${streaks.best} day${streaks.best === 1 ? '' : 's'}`;
+  $('streakStat').textContent = `${streaks.current} day${streaks.current === 1 ? '' : 's'}`;
+
+  const n = dashboardRange;
+  const start = addDays(today, -(n - 1));
+  const habitPts = [];
+  const waterPts = [];
+  let sumPct = 0;
+  let pctDays = 0;
+  let activeDays = 0;
+  let sumWater = 0;
+  let goalHitDays = 0;
+  let maxWaterSeen = waterTargetMl;
+
+  for (let i = 0; i < n; i++) {
+    const dStr = addDays(start, i);
+    const m = metricsForDate(dStr);
+    if (m.total > 0) { sumPct += m.pct; pctDays++; }
+    if (m.active) activeDays++;
+    sumWater += m.water;
+    if (m.water >= waterTargetMl) goalHitDays++;
+    if (m.water > maxWaterSeen) maxWaterSeen = m.water;
+
+    const dt = parseLocalDate(dStr);
+    const lbl = n <= 7 ? DAY_NAME[dt.getDay()] : `${dt.getDate()}`;
+    habitPts.push({
+      dateStr: dStr,
+      label: lbl,
+      value: m.pct,
+      isToday: dStr === today,
+      hitGoal: m.total > 0 && m.pct === 100,
+      tip: `${prettyDateLabel(dStr)}: ${m.done}/${m.total} habits (${m.pct}%)`
+    });
+    waterPts.push({
+      dateStr: dStr,
+      label: lbl,
+      value: m.water,
+      isToday: dStr === today,
+      hitGoal: m.water >= waterTargetMl,
+      tip: `${prettyDateLabel(dStr)}: ${(m.water / 1000).toFixed(2)} L / ${(waterTargetMl / 1000).toFixed(2)} L`
+    });
+  }
+
+  $('range7Btn').classList.toggle('active', n === 7);
+  $('range30Btn').classList.toggle('active', n === 30);
+  $('habitChartRangePill').textContent = `Last ${n} days`;
+  $('kpiAvgLabel').textContent = `Avg completion (${n}d)`;
+  $('kpiWaterLabel').textContent = `Avg water (${n}d)`;
+  $('kpiAvgPct').textContent = `${pctDays ? Math.round(sumPct / pctDays) : 0}%`;
+  $('kpiActiveDays').textContent = `${activeDays} active day${activeDays === 1 ? '' : 's'}`;
+  $('kpiAvgWater').textContent = `${((sumWater / n) / 1000).toFixed(2)} L`;
+  $('kpiWaterGoalHit').textContent = `${goalHitDays} day${goalHitDays === 1 ? '' : 's'} hit target`;
+
+  renderBarChart($('habitChart'), $('habitChartNote'), habitPts, {
+    maxVal: 100, colorVar: 'var(--accent)', altColorVar: 'var(--success)'
+  });
+  const waterAxisMax = Math.ceil((maxWaterSeen * 1.1) / 1000) * 1000;
+  renderBarChart($('waterChart'), $('waterChartNote'), waterPts, {
+    maxVal: Math.max(1000, waterAxisMax),
+    targetVal: waterTargetMl,
+    colorVar: '#38bdf8',
+    altColorVar: 'var(--accent2)',
+    isWater: true
+  });
+  renderBreakdown();
+}
+
+/* Persistence & Cloud Sync */
+function queueSave() {
+  if (loadingRemote || !isToday()) return;
+  data.reflection = $('reflection').value;
+  data.priority = $('priority').value;
+  data.mood = $('mood').value;
+  localCache();
+  renderStats();
+  renderAnalytics();
+  clearTimeout(saveTimer);
+  if (user) {
+    pendingSave = {
+      userId: user.id,
+      logDate: date,
+      payloadData: JSON.parse(JSON.stringify(data))
+    };
+    status('Saving changes…');
+    saveTimer = setTimeout(() => flushSave(), 500);
+  } else {
+    status('Saved on this device only · sign in for cloud sync');
+  }
+}
+async function flushSave() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  const snap = pendingSave;
+  pendingSave = null;
+  if (!snap || !supabase) return;
+  await saveCloud(snap.userId, snap.logDate, snap.payloadData);
+}
+async function saveCloud(targetUserId = user?.id, targetDate = date, targetData = data) {
+  if (!targetUserId || !supabase) return;
+  const updatedAt = new Date().toISOString();
+  lastSavedAt = updatedAt;
+  const payload = { user_id: targetUserId, log_date: targetDate, data: targetData, updated_at: updatedAt };
+  const { error } = await supabase.from('daily_logs').upsert(payload, { onConflict: 'user_id,log_date' });
+  if (error) status('Cloud save failed: ' + error.message);
+  else status('All changes synced ✓', true);
+}
+async function load() {
+  loadingRemote = true;
+  updateHeaderDate();
+  if (user && supabase) {
+    status('Loading your private cloud data…');
+    const { data: row, error } = await supabase
+      .from('daily_logs')
+      .select('data')
+      .eq('user_id', user.id)
+      .eq('log_date', date)
+      .maybeSingle();
+    if (error) {
+      status('Cloud read failed: ' + error.message);
+      loadCache();
+    } else {
+      data = row?.data || {};
+      localCache();
+      fillFields();
+      render();
+      status('Synced · ' + user.email, true);
+    }
+  } else {
+    loadCache();
+    status(configured ? 'Guest preview · changes stay on this device' : 'Add Supabase keys to enable accounts and cloud sync');
+  }
+  loadingRemote = false;
+}
+async function loadSettings() {
+  if (user && supabase) {
+    const { data: row, error } = await supabase
+      .from('user_settings')
+      .select('settings')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (error) {
+      status('Could not load account settings: ' + error.message);
+      loadSettingsCache();
+      return;
+    }
+    timelines = normalizeTimelines(row?.settings?.timelines);
+    customHabits = normalizeCustomHabits(row?.settings?.customHabits);
+    waterTargetMl = normalizeWaterTarget(row?.settings?.waterTargetMl);
+    saveSettingsCache();
+  } else {
+    loadSettingsCache();
+  }
+}
+async function saveSettings(successText = 'Your timelines and habits are synced ✓') {
+  saveSettingsCache();
+  if (!user || !supabase) {
+    status('Saved on this device only · sign in for cloud sync');
+    return;
+  }
+  const updatedAt = new Date().toISOString();
+  lastSettingsUpdatedAt = updatedAt;
+  const { error } = await supabase
+    .from('user_settings')
+    .upsert({
+      user_id: user.id,
+      settings: { timelines, customHabits, waterTargetMl },
+      updated_at: updatedAt
+    }, { onConflict: 'user_id' });
+  if (error) status('Could not save settings: ' + error.message);
+  else status(successText, true);
+}
+
+/* Date Navigation */
+async function jumpToDate(nextDate) {
+  if (!nextDate || nextDate === date) return;
+  if (user && pendingSave) await flushSave();
+  editingHabitRef = null;
+  date = nextDate;
+  await load();
+}
+
+/* Timeline & Habit Actions */
+async function saveTimeline() {
+  const title = $('tlTitle').value.trim();
+  const time = $('tlTime').value.trim();
+  const tag = $('tlTag').value.trim();
+  if (!title) {
+    status('Enter a timeline title first.');
+    $('tlTitle').focus();
+    return;
+  }
+  if (editingTimelineId) {
+    const tl = timelines.find(x => x.id === editingTimelineId);
+    if (tl) { tl.title = title; tl.time = time; tl.tag = tag; }
+    closeTimelineForm();
+    render();
+    toast('Timeline updated');
+    await saveSettings('Timeline updated ✓');
+  } else {
+    if (timelines.length >= 30) { status('You can add up to 30 timelines.'); return; }
+    const id = newId();
+    timelines.push({ id, title, time, tag, tasks: [] });
+    closeTimelineForm();
+    render(id);
+    toast('Timeline added');
+    await saveSettings('Timeline saved ✓');
+  }
+}
+async function deleteTimeline(id) {
+  const tl = timelines.find(x => x.id === id);
+  if (!tl) return;
+  const msg = tl.tasks.length
+    ? `Delete "${tl.title}" and its ${tl.tasks.length} habit${tl.tasks.length === 1 ? '' : 's'}?`
+    : `Delete "${tl.title}"?`;
+  if (!confirm(msg)) return;
+  timelines = timelines.filter(x => x.id !== id);
+  if (editingTimelineId === id) closeTimelineForm();
+  if (editingHabitRef?.kind === 'timeline' && editingHabitRef.tlId === id) editingHabitRef = null;
+  render();
+  toast('Timeline deleted');
+  await saveSettings('Timeline deleted ✓');
+}
+async function moveTimeline(id, dir) {
+  const idx = timelines.findIndex(x => x.id === id);
+  const next = idx + dir;
+  if (idx < 0 || next < 0 || next >= timelines.length) return;
+  [timelines[idx], timelines[next]] = [timelines[next], timelines[idx]];
+  render();
+  await saveSettings('Timeline order saved ✓');
+}
+async function addTimelineHabit(tlId, rawLabel, rawDetail) {
+  const label = rawLabel.trim();
+  const detail = rawDetail.trim();
+  if (!label) return;
+  const tl = timelines.find(x => x.id === tlId);
+  if (!tl) return;
+  if (tl.tasks.length >= 50) { status('You can add up to 50 habits per timeline.'); return; }
+  tl.tasks.push({ id: newId(), label, detail, days: [...ALL_DAYS] });
+  render(tlId);
+  toast('Habit added');
+  await saveSettings('Habit saved ✓');
+}
+async function updateTimelineHabit(tlId, taskId, rawLabel, rawDetail, days) {
+  const label = rawLabel.trim();
+  if (!label) { status('Habit name cannot be empty.'); return; }
+  const tl = timelines.find(x => x.id === tlId);
+  const task = tl?.tasks.find(x => x.id === taskId);
+  if (!task) return;
+  task.label = label;
+  task.detail = rawDetail.trim();
+  task.days = normalizeDays(days);
+  editingHabitRef = null;
+  render();
+  toast('Habit updated');
+  await saveSettings('Habit updated ✓');
+}
+async function removeTimelineHabit(tlId, taskId) {
+  const tl = timelines.find(x => x.id === tlId);
+  if (!tl) return;
+  if (!confirm('Remove this habit from the timeline?')) return;
+  tl.tasks = tl.tasks.filter(x => x.id !== taskId);
+  if (editingHabitRef?.kind === 'timeline' && editingHabitRef.id === taskId) editingHabitRef = null;
+  render();
+  toast('Habit removed');
+  await saveSettings('Habit removed ✓');
+}
+async function addHabit() {
+  const label = $('newHabit').value.trim();
+  if (!label) return;
+  if (customHabits.length >= 30) { status('You can add up to 30 additional habits.'); return; }
+  customHabits.push({ id: newId(), label, detail: '', days: [...ALL_DAYS] });
+  $('newHabit').value = '';
+  renderCustom();
+  renderStats();
+  renderAnalytics();
+  toast('Habit added');
+  await saveSettings('Your custom habits are synced ✓');
+}
+async function updateCustomHabit(id, rawLabel, rawDetail, days) {
+  const label = rawLabel.trim();
+  if (!label) { status('Habit name cannot be empty.'); return; }
+  const h = customHabits.find(x => x.id === id);
+  if (!h) return;
+  h.label = label;
+  h.detail = rawDetail.trim();
+  h.days = normalizeDays(days);
+  editingHabitRef = null;
+  renderCustom();
+  renderStats();
+  renderAnalytics();
+  toast('Habit updated');
+  await saveSettings('Habit updated ✓');
+}
+async function removeHabit(id) {
+  if (!confirm('Remove this habit?')) return;
+  customHabits = customHabits.filter(h => h.id !== id);
+  if (editingHabitRef?.kind === 'custom' && editingHabitRef.id === id) editingHabitRef = null;
+  renderCustom();
+  renderStats();
+  renderAnalytics();
+  toast('Habit removed');
+  await saveSettings('Habit removed ✓');
+}
+
+/* Realtime & Session */
+async function subscribe() {
+  if (!user || !supabase) return;
+  if (channel) await supabase.removeChannel(channel);
+  channel = supabase.channel('kanth-private-' + user.id)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'daily_logs', filter: `user_id=eq.${user.id}` }, payload => {
+      const row = payload.new;
+      if (!row?.log_date) return;
+      if (row.updated_at && lastSavedAt && Date.parse(row.updated_at) === Date.parse(lastSavedAt)) return;
+      historyLogs[row.log_date] = row.data || {};
+      if (row.log_date === date) {
+        if (pendingSave || saveTimer) return;
+        data = row.data || {};
+        localCache();
+        fillFields();
+        render();
+        status('Updated from another device ✓', true);
+      } else {
+        renderAnalytics();
+      }
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'user_settings', filter: `user_id=eq.${user.id}` }, payload => {
+      const row = payload.new;
+      if (row?.user_id !== user.id) return;
+      if (row.updated_at && lastSettingsUpdatedAt && Date.parse(row.updated_at) === Date.parse(lastSettingsUpdatedAt)) return;
+      timelines = normalizeTimelines(row.settings?.timelines);
+      customHabits = normalizeCustomHabits(row.settings?.customHabits);
+      waterTargetMl = normalizeWaterTarget(row.settings?.waterTargetMl);
+      saveSettingsCache();
+      render();
+      status('Updated from another device ✓', true);
+    })
+    .subscribe();
+}
+async function activateSession(session) {
+  const nextUserId = session?.user?.id || null;
+  if (nextUserId === activeUserId) return;
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  pendingSave = null;
+  lastSavedAt = null;
+  lastSettingsUpdatedAt = null;
+  editingHabitRef = null;
+  activeUserId = nextUserId;
+  user = session?.user || null;
+  showSignedIn();
+  closeTimelineForm();
+  if (channel && supabase) {
+    await supabase.removeChannel(channel);
+    channel = null;
+  }
+  await loadSettings();
+  await load();
+  await loadHistory();
+  if (user) await subscribe();
+}
+
+/* Water Target Controls */
+$('editWaterTargetBtn').onclick = () => {
+  $('waterTargetInput').value = (waterTargetMl / 1000).toFixed(2).replace(/\.00$/, '');
+  $('waterTargetPanel').classList.toggle('hidden');
+};
+$('cancelWaterTargetBtn').onclick = () => $('waterTargetPanel').classList.add('hidden');
+document.querySelectorAll('[data-water-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('waterTargetInput').value = btn.dataset.waterPreset;
+  });
+});
+$('saveWaterTargetBtn').onclick = async () => {
+  const liters = Number($('waterTargetInput').value);
+  if (!Number.isFinite(liters) || liters < 0.5 || liters > 10) {
+    status('Enter a water target between 0.5 L and 10 L.');
+    return;
+  }
+  waterTargetMl = normalizeWaterTarget(liters * 1000);
+  $('waterTargetPanel').classList.add('hidden');
+  updateWater();
+  renderAnalytics();
+  toast('Water target updated');
+  await saveSettings('Water target synced ✓');
+};
+
+/* Event Listeners */
+$('openTimelineFormBtn').onclick = () => openTimelineForm();
+$('saveTimelineBtn').onclick = saveTimeline;
+$('cancelTimelineBtn').onclick = closeTimelineForm;
+$('cancelTimelineX').onclick = closeTimelineForm;
+['tlTitle', 'tlTime', 'tlTag'].forEach(id => $(id).addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveTimeline();
+  if (e.key === 'Escape') closeTimelineForm();
+}));
+$('toggleOffdayBtn').onclick = () => {
+  showOffdayHabits = !showOffdayHabits;
+  render();
+};
+$('range7Btn').onclick = () => { dashboardRange = 7; renderAnalytics(); };
+$('range30Btn').onclick = () => { dashboardRange = 30; renderAnalytics(); };
+$('datePicker').addEventListener('change', async e => {
+  await jumpToDate(e.target.value || localDate());
+});
+$('todayBtn').onclick = async () => { await jumpToDate(localDate()); };
+$('lockGoTodayBtn').onclick = async () => { await jumpToDate(localDate()); };
+$('waterPlus').onclick = () => {
+  if (!isToday()) { toast('Only today can be updated'); return; }
+  data.water = (Number(data.water) || 0) + 250;
+  queueSave();
+  updateWater();
+};
+$('waterMinus').onclick = () => {
+  if (!isToday()) { toast('Only today can be updated'); return; }
+  data.water = Math.max(0, (Number(data.water) || 0) - 250);
+  queueSave();
+  updateWater();
+};
+['reflection', 'priority', 'mood'].forEach(id => $(id).addEventListener('input', queueSave));
+$('resetBtn').onclick = () => {
+  if (!isToday()) { toast('Only today can be reset'); return; }
+  if (confirm('Reset all checkboxes and water for today? Your timelines, habits, reflection and priority will remain.')) {
+    data.tasks = {};
+    data.water = 0;
+    queueSave();
+    render();
+  }
+};
+$('exportBtn').onclick = () => {
+  const m = metricsForDate(date, data);
+  const streaks = computeStreaks();
+  const lines = [
+    `KANTH 2.0 — ${date} (${prettyDateLabel(date)})`,
+    `Progress: ${m.done}/${m.total} (${m.pct}%)`,
+    `Current streak: ${streaks.current} day${streaks.current === 1 ? '' : 's'} | Best: ${streaks.best}`,
+    `Water: ${(m.water / 1000).toFixed(2)} L / ${(waterTargetMl / 1000).toFixed(2)} L`
+  ];
+  if (timelines.length) {
+    timelines.forEach(tl => {
+      const heading = tl.time ? `${tl.title} (${tl.time})` : tl.title;
+      lines.push('', heading);
+      const due = tl.tasks.filter(t => isScheduledOn(t, date));
+      if (!due.length) lines.push('(No habits scheduled today)');
+      due.forEach(t => lines.push((isDone(`t_${t.id}`) ? '[x] ' : '[ ] ') + t.label + (t.detail ? ` — ${t.detail}` : '')));
+    });
+  } else {
+    lines.push('', '(No timelines yet)');
+  }
+  const dueCustom = customHabits.filter(h => isScheduledOn(h, date));
+  if (dueCustom.length) {
+    lines.push('', 'Additional habits');
+    dueCustom.forEach(h => lines.push((isDone(`c${h.id}`) ? '[x] ' : '[ ] ') + h.label + (h.detail ? ` — ${h.detail}` : '')));
+  }
+  lines.push('', 'Reflection: ' + (data.reflection || ''), 'Tomorrow: ' + (data.priority || ''), 'Mood: ' + (data.mood || 'Good'));
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `kanth-2-0-${date}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+$('addHabitBtn').onclick = addHabit;
+$('newHabit').addEventListener('keydown', e => { if (e.key === 'Enter') addHabit(); });
+
+/* Auth & Theme */
+$('signInBtn').onclick = async () => {
+  if (!supabase) { status('Supabase is not configured yet. Follow README setup.'); return; }
+  const email = $('email').value.trim();
+  const password = $('password').value;
+  if (!email || !password) { status('Enter your email and password.'); return; }
+  status('Signing in…');
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) status(error.message);
+};
+$('signUpBtn').onclick = async () => {
+  if (!supabase) { status('Supabase is not configured yet. Follow README setup.'); return; }
+  const email = $('email').value.trim();
+  const password = $('password').value;
+  if (!email || password.length < 6) { status('Enter an email and a password of at least 6 characters.'); return; }
+  status('Creating your free account…');
+  const { data: res, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: redirectUrl() } });
+  if (error) status(error.message);
+  else if (!res.session) status('Account created. Check your email to confirm, then sign in.');
+  else status('Account created. Loading your workspace…', true);
+};
+$('googleBtn').onclick = async () => {
+  if (!supabase) { status('Supabase is not configured yet. Follow README setup.'); return; }
+  status('Redirecting to Google…');
+  const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: redirectUrl() } });
+  if (error) status(error.message);
+};
+$('signOutBtn').onclick = async () => {
+  if (user && pendingSave) await flushSave();
+  if (supabase) await supabase.auth.signOut();
+};
+$('syncNowBtn').onclick = async () => {
+  if (pendingSave) await flushSave();
+  else if (isToday()) await saveCloud();
+  if (user) await saveSettings('All changes synced ✓');
+};
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('kanth-theme', theme);
+  $('themeBtn').textContent = theme === 'light' ? '🌙 Dark mode' : '☀️ Light mode';
+  const meta = $('themeMeta');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f5fb' : '#080a0f');
+}
+$('themeBtn').onclick = () => {
+  applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+};
+
+applyTheme(localStorage.getItem('kanth-theme') || 'dark');
+showSignedIn();
+render();
+if (supabase) {
+  supabase.auth.onAuthStateChange((_event, session) => {
+    queueMicrotask(() => activateSession(session));
+  });
+  const { data: { session } } = await supabase.auth.getSession();
+  await activateSession(session);
+} else {
+  loadSettingsCache();
+  loadCache();
+  loadLocalHistory();
+  renderAnalytics();
+  status('Supabase setup required for public accounts and cloud sync');
+}
 </script>
-</body></html>
+</body>
+</html>
